@@ -1,319 +1,256 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 
 import { useAuth } from '../../app/providers/AuthProvider';
 import { getRoleHomePath } from '../../shared/constants/roles';
 import { LanguageSwitcher } from '../../shared/ui/navigation/LanguageSwitcher';
-import { useBrandingContent } from '../../shared/hooks/useSiteContent';
-import './andela-home.css';
-
-type DropdownId = 'developers' | 'services';
-
-const DROPDOWN_ROWS: Record<
-  DropdownId,
-  Array<{ icon: 'code' | 'list' | 'cloud'; titleKey: string; subtitleKey: string }>
-> = {
-  developers: [
-    { icon: 'code', titleKey: 'nav.dropdown.builders', subtitleKey: 'nav.dropdown.buildersSub' },
-    { icon: 'list', titleKey: 'nav.dropdown.integrators', subtitleKey: 'nav.dropdown.integratorsSub' },
-    { icon: 'cloud', titleKey: 'nav.dropdown.scalers', subtitleKey: 'nav.dropdown.scalersSub' }
-  ],
-  services: [
-    { icon: 'code', titleKey: 'nav.dropdown.productDesign', subtitleKey: 'nav.dropdown.productDesignSub' },
-    { icon: 'list', titleKey: 'nav.dropdown.engineering', subtitleKey: 'nav.dropdown.engineeringSub' },
-    { icon: 'cloud', titleKey: 'nav.dropdown.cloudDevops', subtitleKey: 'nav.dropdown.cloudDevopsSub' }
-  ]
-};
-
-function DropdownIcon({ type }: { type: 'code' | 'list' | 'cloud' }) {
-  if (type === 'code') {
-    return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path
-          d="M8 8L4 12L8 16M16 8L20 12L16 16"
-          stroke="#1A1A1A"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-  if (type === 'list') {
-    return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path d="M5 7H19M5 12H19M5 17H14" stroke="#1A1A1A" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M7 18C7 16.3431 8.34315 15 10 15H14C15.6569 15 17 16.3431 17 18M7 10C7 8.34315 8.34315 7 10 7H14C15.6569 7 17 8.34315 17 10M6 20H18C19.1046 20 20 19.1046 20 18V6C20 4.89543 19.1046 4 18 4H6C4.89543 4 4 4.89543 4 6V18C4 19.1046 4.89543 20 6 20Z"
-        stroke="#1A1A1A"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function NavDropdownPanel({ id, onNavigate }: { id: DropdownId; onNavigate?: () => void }) {
-  const { t } = useTranslation();
-  const rows = DROPDOWN_ROWS[id];
-  const panelTitle = id === 'developers' ? t('nav.hireTalent') : t('nav.buildConfidence');
-  const sectionPath = id === 'developers' ? '/developers' : '/services';
-
-  return (
-    <div className="andela-nav__dropdown-grid" role="menu">
-        <div className="andela-nav__dropdown-left">
-          {rows.map((row) => (
-            <Link
-              key={row.titleKey}
-              to={sectionPath}
-              className="andela-nav__dropdown-row"
-              role="menuitem"
-              onClick={onNavigate}
-            >
-              <span className="andela-nav__dropdown-icon">
-                <DropdownIcon type={row.icon} />
-              </span>
-              <span>
-                <span className="andela-nav__dropdown-row-title">{t(row.titleKey)}</span>
-                <span className="andela-nav__dropdown-row-sub">{t(row.subtitleKey)}</span>
-              </span>
-            </Link>
-          ))}
-          <Link to={sectionPath} className="andela-nav__dropdown-learn" onClick={onNavigate}>
-            {t('nav.learnMore')}
-          </Link>
-        </div>
-
-        <div className="andela-nav__dropdown-right">
-          <p className="andela-nav__dropdown-right-title">{panelTitle}</p>
-          <Link to="/contact" className="andela-nav__dropdown-right-link" onClick={onNavigate}>
-            {t('nav.bookDiscovery')} →
-          </Link>
-          <img
-            className="andela-nav__dropdown-photo"
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
-            alt=""
-          />
-          <div className="andela-nav__dropdown-badge">
-            <span>{t('nav.dropdown.sampleProfile')}</span>
-            <span className="andela-nav__dropdown-badge-logo" aria-hidden>
-              D
-            </span>
-          </div>
-        </div>
-      </div>
-  );
-}
+import { BRAND_LOGO } from '../../shared/brand/logo';
+import { SERVICE_ITEMS } from './landing/serviceItems';
+import './site-nav.css';
 
 type AndelaNavbarProps = {
   variant?: 'default' | 'contact';
 };
 
+type NavLinkDef = { to: string; labelKey: string; fallback: string; match: (p: string) => boolean };
+
+const NAV_LINKS: NavLinkDef[] = [
+  { to: '/developers', labelKey: 'nav.developers', fallback: 'Développeurs', match: (p) => p.startsWith('/developers') },
+  { to: '/portfolio', labelKey: 'nav.portfolio', fallback: 'Portfolio', match: (p) => p.startsWith('/portfolio') },
+  { to: '/pricing', labelKey: 'landing.offers.eyebrow', fallback: 'Offres', match: (p) => p === '/pricing' },
+  { to: '/blog', labelKey: 'nav.blog', fallback: 'Blog', match: (p) => p.startsWith('/blog') },
+  { to: '/contact', labelKey: 'nav.contact', fallback: 'Contact', match: (p) => p === '/contact' }
+];
+
 export function AndelaNavbar({ variant = 'default' }: AndelaNavbarProps) {
   const { t } = useTranslation();
-  const branding = useBrandingContent();
   const { pathname } = useLocation();
   const { status, user } = useAuth();
-  const logoTo =
-    status === 'authenticated' && user ? getRoleHomePath(user.role) : '/';
+  const logoTo = status === 'authenticated' && user ? getRoleHomePath(user.role) : '/';
   const isContactNav = variant === 'contact';
-  const [openDropdown, setOpenDropdown] = useState<DropdownId | null>(null);
+
+  const [scrolled, setScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef<number | null>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
 
-  const isDevelopersActive = pathname.startsWith('/developers');
-  const isServicesActive = pathname.startsWith('/services') || pathname === '/pricing';
-  const isPortfolioActive = pathname.startsWith('/portfolio');
-  const isBlogActive = pathname.startsWith('/blog');
-  const isDevisActive = pathname === '/work-with-us';
-  const isContactActive = pathname === '/contact';
+  const isServicesActive = pathname.startsWith('/services');
 
-  const open = (id: DropdownId) => {
-    if (closeTimer.current) {
-      window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-    setOpenDropdown(id);
-  };
+  // Elevated style once the page is scrolled (passive listener, rAF-throttled).
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 8);
+        frame = 0;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
-  const scheduleClose = () => {
-    if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpenDropdown(null), 120);
-  };
-
-  const closeMenus = () => {
-    setOpenDropdown(null);
+  // Close menus on navigation.
+  useEffect(() => {
     setMobileOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
+
+  // Lock page scroll while the mobile menu is open; Escape closes any menu.
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        setServicesOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileOpen]);
+
+  const openServices = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    setServicesOpen(true);
   };
+  const scheduleCloseServices = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setServicesOpen(false), 140);
+  };
+  const onServicesBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    if (!servicesRef.current?.contains(e.relatedTarget as Node)) setServicesOpen(false);
+  };
+
+  const navClass = [
+    'andela-nav',
+    isContactNav ? 'andela-nav--contact' : '',
+    scrolled ? 'andela-nav--scrolled' : '',
+    mobileOpen ? 'andela-nav--menu-open' : ''
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <nav
-      className={`andela-nav${isContactNav ? ' andela-nav--contact' : ''}`}
-      aria-label={t('nav.primaryAria')}
-    >
-      <div className="andela-nav__bar">
-        <Link to={logoTo} className="andela-nav__logo" aria-label={t('footer.brand.homeAria')} onClick={closeMenus}>
-          {branding.logoUrl ? (
-            <img src={branding.logoUrl} alt={branding.siteName || ''} className="andela-nav__logo-img" />
-          ) : (
-            <>
-              <span className="andela-nav__logo-mark">{branding.logoMark}</span>
-              <span className="andela-nav__logo-text">{branding.siteName}</span>
-            </>
-          )}
-        </Link>
+    <>
+      <a href="#main-content" className="dt-skip-link">
+        {t('landing.skip')}
+      </a>
+      <header className={navClass}>
+        <nav className="andela-nav__bar" aria-label={t('nav.primaryAria')}>
+          <Link to={logoTo} className="andela-nav__logo" aria-label={t('footer.brand.homeAria')}>
+            <img
+              src={BRAND_LOGO.src}
+              alt={BRAND_LOGO.alt}
+              className="andela-nav__logo-img"
+              width={BRAND_LOGO.width}
+              height={BRAND_LOGO.height}
+              decoding="async"
+            />
+          </Link>
 
-        <div className="andela-nav__center">
-          <div
-            className="andela-nav__item"
-            onMouseEnter={() => open('developers')}
-            onMouseLeave={scheduleClose}
-          >
-            <Link
-              to="/developers"
-              className={`andela-nav__link${isDevelopersActive ? ' andela-nav__link--active' : ''}`}
-              onClick={closeMenus}
-            >
-              {t('nav.developers')}
+          <ul className="andela-nav__center">
+            <li>
+              <div
+                ref={servicesRef}
+                className="andela-nav__item"
+                onMouseEnter={openServices}
+                onMouseLeave={scheduleCloseServices}
+                onBlur={onServicesBlur}
+              >
+                <button
+                  type="button"
+                  className={`andela-nav__link andela-nav__link--trigger${isServicesActive ? ' andela-nav__link--active' : ''}`}
+                  aria-expanded={servicesOpen}
+                  aria-controls="nav-services-panel"
+                  onClick={() => setServicesOpen((v) => !v)}
+                >
+                  {t('nav.services')}
+                  <ChevronDown size={15} aria-hidden className="andela-nav__chevron" />
+                </button>
+
+                <div
+                  id="nav-services-panel"
+                  className={`andela-nav__dropdown${servicesOpen ? ' andela-nav__dropdown--visible' : ''}`}
+                  hidden={!servicesOpen}
+                >
+                  <div className="andela-nav__dropdown-grid">
+                    <ul className="andela-nav__dropdown-list">
+                      {SERVICE_ITEMS.map(({ key, Icon }) => (
+                        <li key={key}>
+                          <Link to="/services" className="andela-nav__dropdown-row">
+                            <span className="andela-nav__dropdown-icon">
+                              <Icon size={18} aria-hidden />
+                            </span>
+                            <span>
+                              <span className="andela-nav__dropdown-row-title">
+                                {t(`landing.services.items.${key}.title`)}
+                              </span>
+                              <span className="andela-nav__dropdown-row-sub">
+                                {t(`landing.services.items.${key}.short`)}
+                              </span>
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="andela-nav__dropdown-promo">
+                      <p className="andela-nav__dropdown-promo-title">{t('landing.nav.promoTitle')}</p>
+                      <p className="andela-nav__dropdown-promo-text">{t('landing.nav.promoText')}</p>
+                      <Link to="/work-with-us" className="andela-nav__dropdown-promo-btn">
+                        {t('landing.nav.cta')} <ArrowRight size={15} aria-hidden />
+                      </Link>
+                      <Link to="/services" className="andela-nav__dropdown-all">
+                        {t('landing.nav.allServices')}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            {NAV_LINKS.map((link) => {
+              const active = link.match(pathname);
+              return (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className={`andela-nav__link${active ? ' andela-nav__link--active' : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {t(link.labelKey, link.fallback)}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="andela-nav__right">
+            <LanguageSwitcher variant="public" />
+            <Link to="/login" className="andela-nav__btn andela-nav__btn--login">
+              {t('nav.login')}
             </Link>
-          </div>
-
-          <div
-            className="andela-nav__item"
-            onMouseEnter={() => open('services')}
-            onMouseLeave={scheduleClose}
-          >
-            <Link
-              to="/services"
-              className={`andela-nav__link${isServicesActive ? ' andela-nav__link--active' : ''}`}
-              onClick={closeMenus}
-            >
-              {t('nav.services')}
+            <Link to="/work-with-us" className="andela-nav__btn andela-nav__btn--contact">
+              {t('landing.nav.cta')}
             </Link>
+            <button
+              type="button"
+              className="andela-nav__burger"
+              aria-label={mobileOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              aria-expanded={mobileOpen}
+              aria-controls="nav-mobile-panel"
+              onClick={() => setMobileOpen((v) => !v)}
+            >
+              {mobileOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+            </button>
           </div>
+        </nav>
 
-          <Link
-            to="/portfolio"
-            className={`andela-nav__link${isPortfolioActive ? ' andela-nav__link--active' : ''}`}
-            onClick={closeMenus}
-          >
-            {t('nav.portfolio', 'Portfolio')}
-          </Link>
-
-          <Link
-            to="/blog"
-            className={`andela-nav__link${isBlogActive ? ' andela-nav__link--active' : ''}`}
-            onClick={closeMenus}
-          >
-            {t('nav.blog', 'Blog')}
-          </Link>
-
-          <Link
-            to="/work-with-us"
-            className={`andela-nav__link andela-nav__link--devis${isDevisActive ? ' andela-nav__link--active' : ''}`}
-            onClick={closeMenus}
-          >
-            {t('nav.quote', 'Devis')}
-          </Link>
-          <Link
-            to="/contact"
-            className={`andela-nav__link${isContactActive ? ' andela-nav__link--active' : ''}`}
-            onClick={closeMenus}
-          >
-            {t('nav.contact')}
-          </Link>
-
-          <span className="andela-nav__center-divider" aria-hidden>|</span>
-
-          <LanguageSwitcher variant="public" />
-        </div>
-
-        <div className="andela-nav__right">
-          <Link to="/login" className="andela-nav__btn andela-nav__btn--login" onClick={closeMenus}>
-            CONNEXION
-          </Link>
-
-          <button
-            type="button"
-            className="andela-nav__burger"
-            aria-label={mobileOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((v) => !v)}
-          >
-            <span className="andela-nav__burger-lines">
-              <span />
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {openDropdown ? (
         <div
-          className="andela-nav__dropdown andela-nav__dropdown--visible"
-          onMouseEnter={() => open(openDropdown)}
-          onMouseLeave={scheduleClose}
+          id="nav-mobile-panel"
+          className={`andela-nav__mobile${mobileOpen ? ' andela-nav__mobile--open' : ''}`}
+          hidden={!mobileOpen}
         >
-          <NavDropdownPanel id={openDropdown} onNavigate={closeMenus} />
+          <p className="andela-nav__mobile-label">{t('landing.nav.servicesMenu')}</p>
+          <div className="andela-nav__mobile-services">
+            {SERVICE_ITEMS.map(({ key, Icon }) => (
+              <Link key={key} to="/services" className="andela-nav__mobile-service">
+                <Icon size={18} aria-hidden />
+                <span>{t(`landing.services.items.${key}.title`)}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="andela-nav__mobile-links">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={link.match(pathname) ? 'andela-nav__mobile-link--active' : ''}
+              >
+                {t(link.labelKey, link.fallback)}
+              </Link>
+            ))}
+          </div>
+          <div className="andela-nav__mobile-footer">
+            <LanguageSwitcher variant="public" />
+            <Link to="/login" className="andela-nav__btn andela-nav__btn--login">
+              {t('nav.login')}
+            </Link>
+          </div>
+          <Link to="/work-with-us" className="andela-nav__btn andela-nav__btn--contact andela-nav__btn--block">
+            {t('landing.nav.cta')}
+          </Link>
         </div>
-      ) : null}
-
-      <div className={`andela-nav__mobile ${mobileOpen ? 'andela-nav__mobile--open' : ''}`}>
-        <Link
-          to="/developers"
-          className={isDevelopersActive ? 'andela-nav__mobile-link--active' : ''}
-          onClick={closeMenus}
-        >
-          {t('nav.developers')}
-        </Link>
-        <Link
-          to="/services"
-          className={isServicesActive ? 'andela-nav__mobile-link--active' : ''}
-          onClick={closeMenus}
-        >
-          {t('nav.services')}
-        </Link>
-        <Link
-          to="/portfolio"
-          className={isPortfolioActive ? 'andela-nav__mobile-link--active' : ''}
-          onClick={closeMenus}
-        >
-          {t('nav.portfolio', 'Portfolio')}
-        </Link>
-        <Link
-          to="/blog"
-          className={isBlogActive ? 'andela-nav__mobile-link--active' : ''}
-          onClick={closeMenus}
-        >
-          {t('nav.blog', 'Blog')}
-        </Link>
-        <Link
-          to="/work-with-us"
-          className={isDevisActive ? 'andela-nav__mobile-link--active' : ''}
-          onClick={closeMenus}
-        >
-          {t('nav.quote', 'Devis')}
-        </Link>
-        <Link
-          to="/contact"
-          className={isContactActive ? 'andela-nav__mobile-link--active' : ''}
-          onClick={closeMenus}
-        >
-          {t('nav.contact')}
-        </Link>
-        <Link
-          to="/login"
-          className="andela-nav__btn andela-nav__btn--login andela-nav__btn--mobile-login"
-          onClick={closeMenus}
-        >
-          CONNEXION
-        </Link>
-      </div>
-    </nav>
+      </header>
+    </>
   );
 }

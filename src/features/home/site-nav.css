@@ -1,0 +1,452 @@
+/* ─────────────────────────────────────────────────────────────
+   Dynesis Tech — site navigation
+   Palette: electric blue #0080ff · cyan #00c8e6 · navy #0a1628
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --dt-blue: #0080ff;
+  /* the brand blue one step deeper, for small text and button fills (5.3:1 on white) */
+  --dt-blue-ink: #0068d6;
+  --dt-blue-ink-hover: #0058b8;
+  --dt-blue-600: #006ee0;
+  --dt-blue-700: #0059b8;
+  --dt-cyan: #00c8e6;
+  --dt-navy: #0a1628;
+  --dt-navy-2: #0f1f38;
+  --dt-ink: #0b1220;
+  --dt-body: #3b4a5e;
+  --dt-muted: #5b6b82;
+  --dt-line: #e5eaf1;
+  --dt-soft: #f5f8fc;
+  --dt-nav-h: 72px;
+  --dt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dt-font-display: 'Sora', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --dt-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.dt-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--dt-navy);
+  color: #fff;
+  font: 600 14px/1 var(--dt-font);
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--dt-ease);
+}
+.dt-skip-link:focus {
+  transform: translateY(0);
+}
+
+.andela-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  font-family: var(--dt-font);
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.andela-nav--scrolled,
+.andela-nav--menu-open {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--dt-line);
+  box-shadow: 0 6px 24px -12px rgba(10, 22, 40, 0.18);
+}
+
+.andela-nav__bar {
+  height: var(--dt-nav-h);
+  /* the page's content width: the logo starts on the sections' left line, the CTA ends on the right */
+  width: min(100% - 48px, 1200px);
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Logo */
+.andela-nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.andela-nav__logo-img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+/* Center links */
+.andela-nav__center {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.andela-nav__item {
+  position: relative;
+}
+.andela-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dt-body);
+  font: 500 14.5px/1 var(--dt-font);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.andela-nav__link:hover {
+  color: var(--dt-ink);
+  background: var(--dt-soft);
+}
+.andela-nav__link--active {
+  color: var(--dt-blue-ink);
+  background: rgba(0, 128, 255, 0.08);
+}
+.andela-nav__chevron {
+  transition: transform 0.25s var(--dt-ease);
+}
+.andela-nav__link--trigger[aria-expanded='true'] .andela-nav__chevron {
+  transform: rotate(180deg);
+}
+
+/* Right side */
+.andela-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.andela-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font: 600 14px/1 var(--dt-font);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.andela-nav__btn--login {
+  color: #0b1a3a;
+  border: 1.5px solid #0b1a3a;
+  background: #fff;
+}
+.andela-nav__btn--login:hover {
+  color: #fff;
+  background: #0b1a3a;
+  transform: translateY(-1px);
+}
+.andela-nav__btn--contact {
+  color: #fff;
+  background: var(--dt-blue-ink);
+  box-shadow: 0 8px 20px -8px rgba(0, 128, 255, 0.65);
+}
+.andela-nav__btn--contact:hover {
+  background: var(--dt-blue-ink-hover);
+  transform: translateY(-1px);
+}
+.andela-nav__btn--block {
+  width: 100%;
+  height: 50px;
+  font-size: 15px;
+}
+
+/* Language switcher */
+.andela-nav__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--dt-soft);
+}
+.andela-nav__lang-btn {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dt-muted);
+  font: 600 12px/1 var(--dt-font);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.andela-nav__lang-btn:hover {
+  color: var(--dt-ink);
+}
+.andela-nav__lang-btn--active {
+  background: #fff;
+  color: var(--dt-ink);
+  box-shadow: 0 1px 3px rgba(10, 22, 40, 0.12);
+}
+.andela-nav__lang-divider {
+  display: none;
+}
+
+/* Burger */
+.andela-nav__burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--dt-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--dt-ink);
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Mega menu */
+.andela-nav__dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  width: min(760px, calc(100vw - 48px));
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.25s var(--dt-ease);
+}
+.andela-nav__dropdown::before {
+  /* hover bridge */
+  content: '';
+  position: absolute;
+  inset: -16px 0 auto 0;
+  height: 16px;
+}
+.andela-nav__dropdown--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.andela-nav__dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--dt-line);
+  box-shadow: 0 24px 60px -20px rgba(10, 22, 40, 0.28);
+}
+.andela-nav__dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.andela-nav__dropdown-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  transition: background 0.18s ease;
+}
+.andela-nav__dropdown-row:hover {
+  background: var(--dt-soft);
+}
+.andela-nav__dropdown-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--dt-blue);
+  background: rgba(0, 128, 255, 0.08);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.andela-nav__dropdown-row:hover .andela-nav__dropdown-icon {
+  background: var(--dt-blue);
+  color: #fff;
+}
+.andela-nav__dropdown-row-title {
+  display: block;
+  font: 600 14px/1.3 var(--dt-font);
+  color: var(--dt-ink);
+}
+.andela-nav__dropdown-row-sub {
+  display: block;
+  margin-top: 3px;
+  font: 400 12.5px/1.4 var(--dt-font);
+  color: var(--dt-muted);
+}
+.andela-nav__dropdown-promo {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 14px;
+  color: #fff;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(0, 200, 230, 0.35), transparent 60%),
+    linear-gradient(160deg, var(--dt-navy-2), var(--dt-navy));
+}
+.andela-nav__dropdown-promo-title {
+  margin: 0;
+  font: 700 17px/1.3 var(--dt-font-display);
+}
+.andela-nav__dropdown-promo-text {
+  margin: 8px 0 18px;
+  font: 400 13.5px/1.5 var(--dt-font);
+  color: rgba(255, 255, 255, 0.72);
+}
+.andela-nav__dropdown-promo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--dt-blue-ink);
+  color: #fff;
+  font: 600 13.5px/1 var(--dt-font);
+  transition: background 0.2s ease;
+}
+.andela-nav__dropdown-promo-btn:hover {
+  background: var(--dt-blue-600);
+}
+.andela-nav__dropdown-all {
+  margin-top: auto;
+  padding-top: 14px;
+  text-align: center;
+  font: 500 13px/1 var(--dt-font);
+  color: rgba(255, 255, 255, 0.8);
+}
+.andela-nav__dropdown-all:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Mobile panel */
+.andela-nav__mobile {
+  display: none;
+}
+
+.andela-nav a:focus-visible,
+.andela-nav button:focus-visible {
+  outline: 2px solid var(--dt-blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1240px) {
+  .andela-nav__center,
+  .andela-nav__right > .andela-nav__lang,
+  .andela-nav__right > .andela-nav__btn--login {
+    display: none;
+  }
+  .andela-nav__right {
+    margin-left: auto;
+  }
+  .andela-nav__burger {
+    display: grid;
+  }
+  .andela-nav__mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: fixed;
+    top: var(--dt-nav-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px 24px 32px;
+    overflow-y: auto;
+    background: #fff;
+    border-top: 1px solid var(--dt-line);
+  }
+  .andela-nav__mobile[hidden] {
+    display: none;
+  }
+  .andela-nav__mobile-label {
+    margin: 0;
+    font: 600 12px/1 var(--dt-font);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dt-muted);
+  }
+  .andela-nav__mobile-services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .andela-nav__mobile-service {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--dt-soft);
+    color: var(--dt-ink);
+    font: 500 14px/1.3 var(--dt-font);
+  }
+  .andela-nav__mobile-service svg {
+    color: var(--dt-blue);
+    flex-shrink: 0;
+  }
+  .andela-nav__mobile-links {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--dt-line);
+  }
+  .andela-nav__mobile-links a {
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--dt-line);
+    color: var(--dt-ink);
+    font: 600 17px/1 var(--dt-font);
+  }
+  .andela-nav__mobile-links a.andela-nav__mobile-link--active {
+    color: var(--dt-blue-ink);
+  }
+  .andela-nav__mobile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .andela-nav__bar {
+    width: min(100% - 36px, 1200px);
+    gap: 12px;
+  }
+  .andela-nav__logo-img {
+    height: 34px;
+  }
+  .andela-nav__right > .andela-nav__btn--contact {
+    display: none;
+  }
+  .andela-nav__mobile-services {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .andela-nav *,
+  .dt-skip-link {
+    transition: none !important;
+  }
+}

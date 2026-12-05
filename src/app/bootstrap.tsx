@@ -12,6 +12,19 @@ import { SplashScreen } from '../shared/ui/splash/SplashScreen';
 
 import { AppRoutes } from './routes/index';
 
+// Show the branded splash only on the first page load of a browser session:
+// repeat visits render content immediately (better LCP and conversion).
+const SPLASH_KEY = 'dt-splash-seen';
+const showSplash = (() => {
+  try {
+    if (sessionStorage.getItem(SPLASH_KEY)) return false;
+    sessionStorage.setItem(SPLASH_KEY, '1');
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return true;
+  }
+})();
+
 export function AppBootstrap() {
   return (
     <ThemeProvider>
@@ -19,7 +32,7 @@ export function AppBootstrap() {
         <AuthProvider>
           <QueryClientProvider client={queryClient}>
             <PlatformSettingsProvider>
-              <SplashScreen />
+              <SplashScreen enabled={showSplash} minDuration={1100} />
               <BrowserRouter>
                 <AppRoutes />
               </BrowserRouter>

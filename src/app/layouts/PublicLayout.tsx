@@ -7,7 +7,6 @@ import { PublicFooter } from '../../shared/ui/layout/PublicFooter';
 import { PageContainer } from '../../shared/ui/layout/PageContainer';
 import { ChatbotWidget } from '../../features/chatbot/ChatbotWidget';
 import { CookieConsent } from '../../shared/ui/layout/CookieConsent';
-import { DynamicFavicon } from '../../shared/ui/DynamicFavicon';
 
 export function PublicLayout() {
   const { pathname } = useLocation();
@@ -21,13 +20,13 @@ export function PublicLayout() {
   const isFullBleed =
     pathname === '/' || isAuthPage || isContactPage || isPrivacyPage || isDevelopersPage || isWorkWithUsPage || isServicesPage || isPricingPage;
   const showFooter = !isAuthPage && !isContactPage && !isPrivacyPage;
+  const MainTag = isPrivacyPage ? 'div' : 'main';
 
   return (
     <PlatformSettingsProvider>
-      <DynamicFavicon />
       <div className="flex min-h-screen flex-col bg-bg">
         {!isAuthPage && !isContactPage && !isPrivacyPage && <AndelaNavbar />}
-        <div className="flex flex-1 flex-col">
+        <MainTag id="main-content" className={`flex flex-1 flex-col${pathname === '/' ? ' dt-home' : ''}`} tabIndex={-1}>
           {isFullBleed ? (
             <Outlet />
           ) : (
@@ -35,7 +34,7 @@ export function PublicLayout() {
               <Outlet />
             </PageContainer>
           )}
-        </div>
+        </MainTag>
         {showFooter ? <PublicFooter /> : null}
         <ChatbotWidget />
         <CookieConsent />

@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://127.0.0.1:4173/",
+ "root": null,
+ "kind": "software",
+ "category": "développement logiciel sur mesure",
+ "primary": "Discuter de votre projet",
+ "rounds": 3,
+ "start": "2026-12-05T01:40:34.659Z",
+ "by": "gate.mjs --start"
+}

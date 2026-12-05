@@ -1,0 +1,2994 @@
+{
+ "start": "2026-12-05T01:40:34.659Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-05T02:10:40.722Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 44,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T02:18:43.041Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 82,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T02:25:00.907Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 72,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://127.0.0.1:4173/",
+  "root": null,
+  "kind": "software",
+  "category": "développement logiciel sur mesure",
+  "primary": "Discuter de votre projet",
+  "rounds": 3,
+  "start": "2026-12-05T01:40:34.659Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "019644ad5f77ea77:e36e807f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "019644ad5f77ea77",
+ "page": "http://127.0.0.1:4173/",
+ "found": {
+  "fails": [
+   {
+    "check": "empty-visual",
+    "where": "div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(1) > div.featured-news-mini-item__thumb-wrap > img.featured-news-mini-item__thumb \"dynesis-ai-poster.jpg\"",
+    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(1) > div.featured-news-mini-item__thumb-wrap > img.featured-news-mini-item__thumb \"dynesis-ai-poster.jpg\""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\"",
+    "msg": "sits on top of the text \"React\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "div#root > div.flex.min-h-screen > div.chatbot-floating \"Assistant IA\"",
+    "msg": "sits on top of the text \"INGÉNIERIE LOGICIELLE\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-screen > div.chatbot-floating \"Assistant IA\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#main-content > section.dt-section.dt-section--soft \"Un partenaire technique, pas un simple p\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--soft \"Un partenaire technique, pas un simple p\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main#main-content > section.dt-section.dt-section--dark \"De l’idée à la mise en ligne, en 4 étape\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--dark \"De l’idée à la mise en ligne, en 4 étape\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#offres \"Des solutions d’ingénierie calibrées pou\"",
+    "msg": "pictures, effects and mocks cover 12% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#offres \"Des solutions d’ingénierie calibrées pou\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "main#main-content > section.dt-section:nth-of-type(7) \"Les questions qu’on nous pose souvent\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section:nth-of-type(7) \"Les questions qu’on nous pose souvent\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(one screen)",
+    "msg": "3 button styles on one screen: soft, fill #0068d6 (\"Demander un devis\"); soft, fill #ffffff, outline #0b1a3a (\"Connexion\"); pill, fill #0a0c10, outline #4ade80 (\"Assistant IA\"); the odd one out: \"Assistant IA\"",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(one screen)"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "4 button styles on the page: soft, fill #ffffff, outline #0b1a3a x3 (\"Connexion\"); soft, fill #0068d6 x7 (\"Demander un devis\"); pill, fill #0a0c10, outline #4ade80 x1 (\"Assistant IA\"); soft, outline #0b1a3a x3 (\"DÉMARRER MON PROJET\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "h1#dt-hero-title \"Logiciel premium, conçu pour votre crois\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "h1#dt-hero-title \"Logiciel premium, conçu pour votre crois\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\"",
+    "msg": "\"Équipe senior dédiée\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Transparence totale\", \"Découverte\", \"Design & prototype\", \"Lancement & croissance\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "section.dt-hero.hero > div.wrap.dt-container > div.dt-hero__copy > p.dt-hero__sub \"Nous concevons des solutions numériques \"",
+    "msg": "left edge at 140px, 20px off the page margin at 120px (41 elements, like span.dt-accent)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "section.dt-hero.hero > div.wrap.dt-container > div.dt-hero__copy > p.dt-hero__sub \"Nous concevons des solutions numériques \""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) > div.featured-news-card__bottom > span.featured-news-card__readtime \"3 MIN READ\"",
+    "msg": "body text over a effect reads at 3.3:1 at its worst tenth (needs 4.5:1), on a busy ground (and 1 more like it: \"Politique de confidentia\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) > div.featured-news-card__bottom > span.featured-news-card__readtime \"3 MIN READ\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "footer.public-footer > div.public-footer__inner > div.public-footer__bar > p.public-footer__copyright \"© 2026 Dynesis Tech. Tous droits réservé\"",
+    "msg": "body text over a effect reads at 4.5:1 at its worst tenth (needs 4.5:1)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "footer.public-footer > div.public-footer__inner > div.public-footer__bar > p.public-footer__copyright \"© 2026 Dynesis Tech. Tous droits réservé\""
+    ]
+   },
+   {
+    "check": "street-number",
+    "where": "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"25 rue de Ponthieu\"",
+    "msg": "a street with its house number: \"25 rue de Ponthieu\"; a real door, which the brief does not give",
+    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "street-number"
+    ],
+    "wheres": [
+     "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"25 rue de Ponthieu\""
+    ]
+   },
+   {
+    "check": "postcode",
+    "where": "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"75008 Paris\"",
+    "msg": "a postcode with its town: \"75008 Paris\"; with the street it points at one building, which the brief does not give",
+    "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "postcode"
+    ],
+    "wheres": [
+     "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"75008 Paris\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > a.public-footer__item.public-footer__item--link:nth-of-type(2) \"07 68 23 54 81\"",
+    "msg": "a phone number with its area code: \"07 68 23 54 81\"; a visitor can dial it and reach a stranger (and in the same element: \"tel:+33768235481\")",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > a.public-footer__item.public-footer__item--link:nth-of-type(2) \"07 68 23 54 81\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\"",
+    "msg": "the hero's content is 90px taller than the hero (scrollHeight 990, clientHeight 900): it spills out or scrolls inside it (SR-1)",
+    "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#root > div.flex.min-h-screen > footer.public-footer \"EntrepriseAgence logicielle premium axée\"",
+    "msg": "the section is 403px tall (0.4 screens), 497px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-screen > footer.public-footer \"EntrepriseAgence logicielle premium axée\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+    "msg": "the section is 1379px tall (1.5 screens), 421px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+     "#offres section.tech-services \"OffresDes solutions d’ingénierie\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+    "msg": "the section is 505px tall (0.6 screens), 395px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 6 more like it: \"ExpertisesWeb, mobile, S\", \"InnovationL’intelligence\", \"Pourquoi Dynesis TechUn \") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+     "main#main-content > section.dt-section:nth-of-type(7) \"FAQLes questions qu’on nous pose souvent\"",
+     "main#main-content > section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenaire techn\"",
+     "main#main-content > section.dt-section.dt-section--blog \"BlogActualités & analyses techTous les a\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main#main-content > section.dt-section.dt-section--blog / main#main-content > section.dt-section.dt-section--cta",
+    "msg": "881px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--blog / main#main-content > section.dt-section.dt-section--cta"
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main#main-content > section.dt-section.dt-section--blog \"BlogActualités & analyses techTous les a\"",
+    "msg": "the content fills 8.6% of the section's height (85 of 977px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--blog \"BlogActualités & analyses techTous les a\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+    "msg": "the screen at scroll 5400px (stride 6) shows 406px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section",
+     "neighbour"
+    ],
+    "wheres": [
+     "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+     "#offres section.tech-services \"OffresDes solutions d’ingénierie\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#dt-blog-title \"Actualités & analyses tech\"",
+    "msg": "the screen at scroll 6300px (stride 7) shows 370px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#dt-blog-title \"Actualités & analyses tech\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+    "msg": "the screen at scroll 7931px (the top of section 10) shows 308px of section 9 and the content of 2 sections, over 24px each beside section 10: a screen shows one section (another may peek 8px, 24px WARN) (and 8 more like it: scroll 7200px, scroll 7808px, scroll 2700px) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+     "main#main-content > section.dt-hero.hero > div.dt-stack \"Technologies maîtriséesReactNode.jsPytho\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"Aller au contenu principalServicesSites \"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Aller au contenu principalServicesSites \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 1 .wrap) (and 6 more like it: main#main-content > section.dt-hero.hero > div.dt-hero__bg, \"Logiciel premium,conçu p\", \"Logiciel premium,conçu p\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > section.dt-hero.hero > div.dt-hero__bg",
+    "msg": "a box runs 0-1440px, outside the container lines of section 1 at 120-1320px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-hero.hero > div.dt-hero__bg"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main-content > section.dt-hero.hero > div.dt-stack \"Technologies maîtriséesReactNode.jsPytho\"",
+    "msg": "a box runs 0-1440px, outside the container lines of section 1 at 120-1320px: full width is for background layers and grounds only (and 20 more like it: \"TRANSFORMATION DIGITALE3\", \"TRANSFORMATION DIGITALE3\", \"3 MIN READIntégrer les A\") (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-hero.hero > div.dt-stack \"Technologies maîtriséesReactNode.jsPytho\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\"",
+    "msg": "4 text blocks start on a left line at x 180, 60px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (also \"Des ingénieurs expérimentés, un \", \"Performance mesurée\", \"Vitesse, SEO et accessibilité co\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.tech-services__container > div.tech-services__banner > div.tech-services__banner-text > h3.tech-services__banner-title \"Vous avez un projet d’envergure ou haute\"",
+    "msg": "3 text blocks start on a left line at x 153, 33px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (also \"Systèmes critiques, modèles IA p\", \"Cadrage & stratégie\") (and 3 more like it: x 140, x 196, x 112) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap.tech-services__container > div.tech-services__banner > div.tech-services__banner-text > h3.tech-services__banner-title \"Vous avez un projet d’envergure ou haute\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section.dt-hero.hero > div.dt-stack > div.wrap.dt-container > ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDockerKubern\"",
+    "msg": "a row of 7 items: its first item starts at 282px, the container's left line at 120px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section.dt-hero.hero > div.dt-stack > div.wrap.dt-container > ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDockerKubern\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-hero-grid \"TRANSFORMATION DIGITALE3 MIN READUne tra\"",
+    "msg": "a row of 3 items: its first item starts at 68px, the container's left line at 120px; its last item ends at 1372px, the container's right line at 1320px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-hero-grid \"TRANSFORMATION DIGITALE3 MIN READUne tra\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row \"3 MIN READIntégrer les Agents IA et LLM \"",
+    "msg": "a row of 4 items: its first item starts at 68px, the container's left line at 120px; its last item ends at 1372px, the container's right line at 1320px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row \"3 MIN READIntégrer les Agents IA et LLM \""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#expertises > div.wrap.dt-container > div.dt-formats.mo-mq > div.mo-mq__rail \"Sites vitrinesE-commerceApplications mob\"",
+    "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#expertises > div.wrap.dt-container > div.dt-formats.mo-mq > div.mo-mq__rail \"Sites vitrinesE-commerceApplications mob\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(4) \"3 MIN READOptimisation Frontend : Passer\"",
+    "msg": "\"3 MIN READOptimisation Frontend \" ends at 1372px, past the container's right line at 1320px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(4) \"3 MIN READOptimisation Frontend : Passer\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) \"DESIGN PRODUIT3 MIN READUn design produi\"",
+    "msg": "\"DESIGN PRODUIT3 MIN READUn desig\" ends at 1372px, past the container's right line at 1320px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) \"DESIGN PRODUIT3 MIN READUn design produi\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(2) \"CLOUD & DEVOPS4 MIN READArchitectures Cl\"",
+    "msg": "\"CLOUD & DEVOPS4 MIN READArchitec\" ends at 1372px, past the container's right line at 1320px (and 3 more like it: \"Un design produit que vo\", \"Optimisation Frontend : \", \"INGÉNIERIE LOGICIELLE\") (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(2) \"CLOUD & DEVOPS4 MIN READArchitectures Cl\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main#main-content > section.dt-section:nth-of-type(5) > div.wrap.dt-container \"InnovationL’intelligence artificielle au\"",
+    "msg": "the two columns of the split start 9px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section:nth-of-type(5) > div.wrap.dt-container \"InnovationL’intelligence artificielle au\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main#main-content > section.dt-section:nth-of-type(7) > div.wrap.dt-container \"FAQLes questions qu’on nous pose souvent\"",
+    "msg": "the two columns of the split start 9px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section:nth-of-type(7) > div.wrap.dt-container \"FAQLes questions qu’on nous pose souvent\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main#main-content > section.dt-hero.hero > div.wrap.dt-container \"Logiciel premium,conçu pour votrecroissa\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 752, on none of the split lines 630 (k=5), 732 (k=6), 834 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-hero.hero > div.wrap.dt-container \"Logiciel premium,conçu pour votrecroissa\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main#main-content > section.dt-section.dt-section--soft > div.wrap.dt-container \"Pourquoi Dynesis TechUn partenaire techn\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 752, on none of the split lines 630 (k=5), 732 (k=6), 834 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main#main-content > section.dt-section.dt-section--soft > div.wrap.dt-container \"Pourquoi Dynesis TechUn partenaire techn\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\"",
+    "msg": "at the end of the page the fixed bar covers \"Abonnez-vous pour recevoir nos d\": the page cannot scroll further, so it stays under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(1) > div.featured-news-card__bottom > h3.featured-news-card__title \"Une transformation digitale qui ne casse\"",
+    "msg": "h3 headings in 4 sizes, 16.5px (\"Équipe senior dédiée\") to 21.6px (x1.31)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(1) > div.featured-news-card__bottom > h3.featured-news-card__title \"Une transformation digitale qui ne casse\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.dt-dash__main > div.dt-dash__kpis > div.dt-kpi:nth-of-type(1) > strong \"12\"",
+    "msg": "body text over a effect reads at 1.0:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"98 %\", \"99,9 %\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.dt-dash__main > div.dt-dash__kpis > div.dt-kpi:nth-of-type(1) > strong \"12\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(2) > div.featured-news-card__badge > span \"DÉVELOPPEMENT WEB & MOBILE\"",
+    "msg": "body text over a effect reads at 1.0:1 at its worst tenth (needs 4.5:1), on a busy ground (and 4 more like it: \"3 MIN READ\", \"3 MIN READ\", \"© 2026 Dynesis Tech. Tou\", \"Politique de confidentia\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(2) > div.featured-news-card__badge > span \"DÉVELOPPEMENT WEB & MOBILE\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.dt-hero.hero div.dt-hero-visual \"DYNESIS TECHDashboardProjetsÉqui\"",
+    "msg": "starts at x 752; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.dt-hero.hero div.dt-hero-visual \"DYNESIS TECHDashboardProjetsÉqui\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.dt-hero.hero ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDock\"",
+    "msg": "starts at x 282; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.dt-hero.hero ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDock\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#expertises ul.mo-mq__track \"Sites vitrinesE-commerceApplicat\"",
+    "msg": "runs from x 120 out to the right viewport edge; the left side stays at 120",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#expertises ul.mo-mq__track \"Sites vitrinesE-commerceApplicat\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#expertises ul.mo-mq__track.mo-mq__clone \"Sites vitrinesE-commerceApplicat\"",
+    "msg": "runs from x 2851.5 out to the right viewport edge; the left side stays at 120",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#expertises ul.mo-mq__track.mo-mq__clone \"Sites vitrinesE-commerceApplicat\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.dt-section.dt-section--soft figure.dt-report \"Rapport qualité live98Performanc\"",
+    "msg": "starts at x 752; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--soft figure.dt-report \"Rapport qualité live98Performanc\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.dt-section div.dt-ai__media \"Lire la vidéo de présentation\"",
+    "msg": "starts at x 752; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.dt-section div.dt-ai__media \"Lire la vidéo de présentation\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#offres h3.tech-services__banner-title \"Vous avez un projet d’envergure \"",
+    "msg": "starts at x 153; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#offres h3.tech-services__banner-title \"Vous avez un projet d’envergure \""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#offres p.tech-services__banner-desc \"Systèmes critiques, modèles IA p\"",
+    "msg": "starts at x 153; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#offres p.tech-services__banner-desc \"Systèmes critiques, modèles IA p\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.dt-section dl.dt-faq__list \"Combien coûte un projet ?Nos off\"",
+    "msg": "starts at x 752; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.dt-section dl.dt-faq__list \"Combien coûte un projet ?Nos off\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "section.dt-section.dt-section--blog h3.featured-news-card__title \"Une transformation digitale qui \"",
+    "msg": "x 90 to 497.4, the page runs 120 to 1320",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--blog h3.featured-news-card__title \"Une transformation digitale qui \""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "section.dt-section.dt-section--blog h3.featured-news-card__title \"Des apps web et mobile pensées p\"",
+    "msg": "starts at x 561.4; the lines are 120 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--blog h3.featured-news-card__title \"Des apps web et mobile pensées p\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#expertises section.dt-section \"ExpertisesWeb, mobile, SaaS, IA \"",
+    "msg": "1272px, 1.41 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#expertises section.dt-section \"ExpertisesWeb, mobile, SaaS, IA \""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+    "msg": "791px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+    "msg": "791px, 0.88 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+    ]
+   },
+   {
+    "check": "neighbour-ground",
+    "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+    "msg": "framed, 109px of section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"'s ground shows",
+    "fix": "end the ground with the section",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour-ground"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"",
+    "msg": "791px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"",
+    "msg": "791px, 0.88 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.dt-section section.dt-section \"InnovationL’intelligence artific\"",
+    "msg": "746px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.dt-section section.dt-section \"InnovationL’intelligence artific\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.dt-section section.dt-section \"InnovationL’intelligence artific\"",
+    "msg": "746px, 0.83 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.dt-section section.dt-section \"InnovationL’intelligence artific\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.dt-section section.dt-section \"InnovationL’intelligence artific\"",
+    "msg": "framed, 13px of #offres section.tech-services \"OffresDes solutions d’ingénierie\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.dt-section section.dt-section \"InnovationL’intelligence artific\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\"",
+    "msg": "951px, 1.06 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.dt-section.dt-section--blog section.dt-section.dt-section--blog \"BlogActualités & analyses techTo\"",
+    "msg": "977px, 1.09 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--blog section.dt-section.dt-section--blog \"BlogActualités & analyses techTo\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\"",
+    "msg": "505px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\"",
+    "msg": "505px, 0.56 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+    "msg": "framed, 66px of section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"",
+    "msg": "framed, 53px of section.dt-section section.dt-section \"InnovationL’intelligence artific\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\"",
+    "msg": "framed, 66px of section.dt-section.dt-section--blog section.dt-section.dt-section--blog \"BlogActualités & analyses techTo\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.dt-hero.hero section.dt-hero.hero \"Logiciel premium,conçu pour votr\"",
+    "msg": "ends at y 1548, past the fold (844): 1.83 screens tall",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.dt-hero.hero section.dt-hero.hero \"Logiciel premium,conçu pour votr\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the data file https://dynesis-tech-backend.onrender.com/api/v1/auth/refresh did not load (ERR_FAILED)",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "flush",
+    "where": "section.dt-hero.hero > div.dt-hero__stats > div.wrap.dt-container > dl.dt-stats \"pour un devis détaillé 2 3 4 5 6 7 8 9 0\"",
+    "msg": "its last line sits 20px above the lower edge of section.dt-hero.hero, where the ground changes to section#expertises",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "dd.dt-stats__value.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2) \"3\"",
+    "msg": "cut 43px at the bottom by the overflow of div.dt-stats__item:nth-of-type(1) > div.dt-stats__text > dd.dt-stats__value.mo-cr > span.mo-cr__col:nth-of-type(1) (inside a held section or scroll scene, whose motion --quick does not check) (and 6 more like it: \"5\", \"0\", \"1\", \"2\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "dd.dt-stats__value.mo-cr > span.mo-cr__col > span.mo-cr__strip > span:nth-of-type(2) \"4\"",
+    "msg": "cut 43px at the bottom by the overflow of div.dt-stats__item:nth-of-type(4) > div.dt-stats__text > dd.dt-stats__value.mo-cr > span.mo-cr__col (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.dt-formats.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(1) \"Sites vitrines\"",
+    "msg": "cut 36px at the left by the overflow of section#expertises > div.wrap.dt-container > div.dt-formats.mo-mq > div.mo-mq__rail (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.dt-formats.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(6) \"API & intégrations\"",
+    "msg": "cut 133px at the right by the overflow of section#expertises > div.wrap.dt-container > div.dt-formats.mo-mq > div.mo-mq__rail (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pricing-tiers",
+    "where": "section#offres > div.wrap.tech-services__container > div.tech-services__grid \"Site Vitrine & Expérience Digitale 01 Un\"",
+    "msg": "2 priced cards laid out as plans (one marked \"RECOMMANDÉ Blockchain & \"), with no subscription to choose",
+    "fix": "plan cards only for a subscription: show rooms, dishes or goods as themselves (a photograph, what it is, its price, one action)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "ul.dt-services > li:nth-of-type(1) > a.dt-service > h3.dt-service__title \"Sites & applications web\"",
+    "msg": "the card title \"Sites & applications web\" names no product, part, place or section (5 card titles like it) (and 4 more like it: \"Applications mobiles\", \"IA & automatisation\", \"Site Vitrine & Expérienc\", \"Une transformation digit\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div#root > div.flex.min-h-screen > a.dt-skip-link \"Aller au contenu principal\"",
+    "msg": "\"Aller au contenu principal\" does not start with a verb (book, buy, try, start, get, see...) (and 14 more like it: \"Connexion\", \"Demander un devis\", \"Discuter de votre projet\", \"Réserver un appel\", ...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "15 different button labels on the page (at most 10)",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.andela-nav > nav.andela-nav__bar > div.andela-nav__right > a.andela-nav__btn.andela-nav__btn--contact \"Demander un devis\"",
+    "msg": "4 labels for one target /work-with-us: \"Demander un devis\", \"OBTENIR UN DEVIS\", \"Obtenir un devis personnalisé\", \"Demander un devis gratuit\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "div.wrap.dt-container > div.dt-hero__copy > div.dt-hero__actions > a.dt-btn.dt-btn--primary \"Discuter de votre projet\"",
+    "msg": "6 labels for one target /contact: \"Discuter de votre projet\", \"Réserver un appel\", \"Discuter d’un projet IA\", \"DÉMARRER MON PROJET\", \"DISCUTER DE MON PROJET\", \"Poser une question\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.wrap.dt-container > ol.dt-steps > li.dt-step:nth-of-type(1) > h3.dt-step__title \"Découverte\"",
+    "msg": "h3 headings in 3 sizes, 16.5px (\"Équipe senior dédiée\") to 19px (x1.15)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.tech-services__grid > article.tech-svc-card:nth-of-type(1) > div.tech-svc-card__pricing > span.tech-svc-card__amount \"990€\"",
+    "msg": "figures in 2 sizes, 26, 40px (\"98\" at 26px, \"990€\" at 40px)",
+    "fix": "set the page's figures (stats, measures, prices) in one or two sizes",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tilt",
+    "where": "div.dt-dash__main > div.dt-dash__row > div.dt-dash__donut > svg",
+    "msg": "rotated -90.0°",
+    "fix": "set it straight",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "h1#dt-hero-title > span.dt-accent \"croissance.\"",
+    "msg": "large text over a effect reads at 2.7:1 at its worst tenth (needs 3:1), on a busy ground (and 1 more like it: \"Une transformation digit\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "dl.dt-stats > div.dt-stats__item:nth-of-type(1) > div.dt-stats__text > dt.dt-stats__label \"pour un devis détaillé\"",
+    "msg": "body text over a effect reads at 3.4:1 at its worst tenth (needs 4.5:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "dd.dt-stats__value.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(1) \"2\"",
+    "msg": "large text over a effect reads at 1.0:1 at its worst tenth (needs 3:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check) (and 7 more like it: \"3\", \"4\", \"5\", \"h\", ...)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "body-size",
+    "where": "div.cookie-consent__inner > div.cookie-consent__header > div.cookie-consent__text > p.cookie-consent__desc \"Nous utilisons des cookies pour mesurer \"",
+    "msg": "9 of 15 paragraphs of running text are set under 16px (13, 14.5, 15px)",
+    "fix": "set running text at 16px or more",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#root > div.flex.min-h-screen > header.andela-nav",
+    "msg": "the nav's links come in 2 sizes (15, 12px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#root > div.flex.min-h-screen > header.andela-nav.andela-nav--scrolled",
+    "msg": "the nav changes form as the page scrolls: header.andela-nav gives way to header.andela-nav.andela-nav--scrolled",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "main#main-content > section.dt-section:nth-of-type(7) \"Les questions qu’on nous pose souvent\"",
+    "msg": "6 sections over 90 words a screen outside the UI mocks (\"Les questions qu’on nous\" 154, \"Des solutions d’ingénier\" 146, \"Web, mobile, SaaS, IA et\" 121); 105 words a screen across the page (1060 words in 10.1 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.dt-dash__row > div.dt-dash__chart > div.dt-dash__months > span:nth-of-type(1) \"Jan\"",
+    "msg": "a muted 7px line of 1 row sits 3px under the drawing (svg): it reads as a caption: \"Jan\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-tile",
+    "where": "main#main-content > section.dt-section.dt-section--dark \"De l’idée à la mise en ligne, en 4 étape\"",
+    "msg": "the section is 791px tall (0.88 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 791px of it and only 109px of the next section's ground (\"L’intelligence artificielle au\"), none of its content",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "focus-hidden",
+    "where": "div.wrap.dt-container > ul.dt-services > li:nth-of-type(1) > a.dt-service \"Sites & applications web Sites vitrines,\"",
+    "msg": "Tab stop 16, \"Sites & applications web Sites vitrines, plateform\" is partly under div#root > div.flex.min-h-screen > div.cookie-consent:nth-of-type(2): a keyboard user cannot see where they are",
+    "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "focus-hidden",
+    "where": "div.wrap.dt-container > ul.dt-services > li:nth-of-type(4) > a.dt-service \"IA & automatisation Assistants intellige\"",
+    "msg": "Tab stop 19, \"IA & automatisation Assistants intelligents, agent\" is partly under div#root > div.flex.min-h-screen > div.cookie-consent:nth-of-type(2): a keyboard user cannot see where they are",
+    "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "focus-hidden",
+    "where": "div.wrap.dt-container > ul.dt-services > li:nth-of-type(6) > a.dt-service \"Blockchain & Web3 Smart contracts audité\"",
+    "msg": "Tab stop 21, \"Blockchain & Web3 Smart contracts audités, intégra\" is partly under div#root > div.flex.min-h-screen > div.chatbot-floating:nth-of-type(1): a keyboard user cannot see where they are",
+    "fix": "a focused control must stay in view: nothing fixed may cover it (the header is opaque and --nav tall; leave room under it)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "div.public-footer__grid:nth-of-type(1) > div.public-footer__col.public-footer__col--newsletter:nth-of-type(5) > div.public-footer__col-body > form.public-footer__newsletter-form",
+    "msg": "the submit button is disabled before anything is typed: it says nothing about what is missing",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+    "msg": "the content fills 52.7% of the section's height (266 of 505px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.flex.min-h-screen > header.andela-nav > nav.andela-nav__bar > a.andela-nav__logo",
+    "msg": "a 191x34px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "section#expertises > div.wrap.dt-container > div.dt-split-head > a.dt-link-arrow \"Voir tous nos services\"",
+    "msg": "a 185x36px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "footer.public-footer > div.public-footer__inner > div.public-footer__bar > a.public-footer__bar-brand",
+    "msg": "a 171x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.flex.min-h-screen > div.chatbot-floating > button.chatbot-trigger > span \"Assistant IA\"",
+    "msg": "sits across the edge of a panel behind it",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "section.dt-section:nth-of-type(5) > div.wrap.dt-container > div.dt-ai__copy > a.dt-btn.dt-btn--primary \"Discuter d’un projet IA\"",
+    "msg": "on the phone 7 buttons run the full width of their column, but 2 keep their own width, like \"Discuter d’un projet IA\" is 235px of 354px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "main#main-content > section.dt-section.dt-section--soft \"Un partenaire technique, pas un simple p\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "main#main-content > section.dt-section.dt-section--dark \"De l’idée à la mise en ligne, en 4 étape\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.tech-services__grid > article.tech-svc-card:nth-of-type(3) > div.tech-svc-card__pricing > span.tech-svc-card__amount \"Sur devis\"",
+    "msg": "1 line of plain text set larger than the section headings (32px against h2 29.6px)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "a.featured-news-mini-item:nth-of-type(1) > div.featured-news-mini-item__content > div.featured-news-mini-item__tag > span \"INTELLIGENCE ARTIFICIELLE\"",
+    "msg": "two common left edges of one section 20px apart: 118px (4 elements, like this one) and 98px (8)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "dl.dt-stats > div.dt-stats__item:nth-of-type(3) > div.dt-stats__text > dt.dt-stats__label \"de code propriétaire et sécurisé\"",
+    "msg": "body text over a effect reads at 1.1:1 at its worst tenth (needs 4.5:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check) (and 1 more like it: \"de support inclus\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "dl.dt-stats > div.dt-stats__item:nth-of-type(3) > div.dt-stats__text > dd.dt-stats__value \"100 %\"",
+    "msg": "large text over a effect reads at 1.0:1 at its worst tenth (needs 3:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "dl.dt-stats > div.dt-stats__item:nth-of-type(4) > div.dt-stats__text > dd.dt-stats__value \"3 mois\"",
+    "msg": "large text over a effect reads at 1.0:1 at its worst tenth (needs 3:1) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.wrap.dt-container > div.dt-ai__media > button.dt-ai__poster > img \"dynesis-ai-poster.jpg\"",
+    "msg": "a photograph is 3x or more wider than drawn on the phone, with no srcset: dynesis-ai-poster.jpg is 1376px (812 KB, lazy) for a 354px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"98 / 100 / 100 / 100\"",
+    "exact": false
+   },
+   {
+    "check": "copy-numbered",
+    "msg": "7 step numbers",
+    "fix": "number only steps that happen in order (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 156,
+   "layout": 15
+  }
+ },
+ "open": [
+  {
+   "check": "empty-visual",
+   "where": "div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(1) > div.featured-news-mini-item__thumb-wrap > img.featured-news-mini-item__thumb \"dynesis-ai-poster.jpg\"",
+   "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(1) > div.featured-news-mini-item__thumb-wrap > img.featured-news-mini-item__thumb \"dynesis-ai-poster.jpg\""
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\"",
+   "msg": "sits on top of the text \"React\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\""
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "div#root > div.flex.min-h-screen > div.chatbot-floating \"Assistant IA\"",
+   "msg": "sits on top of the text \"INGÉNIERIE LOGICIELLE\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-screen > div.chatbot-floating \"Assistant IA\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#main-content > section.dt-section.dt-section--soft \"Un partenaire technique, pas un simple p\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--soft \"Un partenaire technique, pas un simple p\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main#main-content > section.dt-section.dt-section--dark \"De l’idée à la mise en ligne, en 4 étape\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--dark \"De l’idée à la mise en ligne, en 4 étape\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#offres \"Des solutions d’ingénierie calibrées pou\"",
+   "msg": "pictures, effects and mocks cover 12% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#offres \"Des solutions d’ingénierie calibrées pou\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "main#main-content > section.dt-section:nth-of-type(7) \"Les questions qu’on nous pose souvent\"",
+   "msg": "the section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section:nth-of-type(7) \"Les questions qu’on nous pose souvent\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(one screen)",
+   "msg": "3 button styles on one screen: soft, fill #0068d6 (\"Demander un devis\"); soft, fill #ffffff, outline #0b1a3a (\"Connexion\"); pill, fill #0a0c10, outline #4ade80 (\"Assistant IA\"); the odd one out: \"Assistant IA\"",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(one screen)"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "4 button styles on the page: soft, fill #ffffff, outline #0b1a3a x3 (\"Connexion\"); soft, fill #0068d6 x7 (\"Demander un devis\"); pill, fill #0a0c10, outline #4ade80 x1 (\"Assistant IA\"); soft, outline #0b1a3a x3 (\"DÉMARRER MON PROJET\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\"",
+   "msg": "\"Équipe senior dédiée\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Transparence totale\", \"Découverte\", \"Design & prototype\", \"Lancement & croissance\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "section.dt-hero.hero > div.wrap.dt-container > div.dt-hero__copy > p.dt-hero__sub \"Nous concevons des solutions numériques \"",
+   "msg": "left edge at 140px, 20px off the page margin at 120px (41 elements, like span.dt-accent)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "section.dt-hero.hero > div.wrap.dt-container > div.dt-hero__copy > p.dt-hero__sub \"Nous concevons des solutions numériques \""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) > div.featured-news-card__bottom > span.featured-news-card__readtime \"3 MIN READ\"",
+   "msg": "body text over a effect reads at 3.3:1 at its worst tenth (needs 4.5:1), on a busy ground (and 1 more like it: \"Politique de confidentia\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) > div.featured-news-card__bottom > span.featured-news-card__readtime \"3 MIN READ\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "footer.public-footer > div.public-footer__inner > div.public-footer__bar > p.public-footer__copyright \"© 2026 Dynesis Tech. Tous droits réservé\"",
+   "msg": "body text over a effect reads at 4.5:1 at its worst tenth (needs 4.5:1)",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "footer.public-footer > div.public-footer__inner > div.public-footer__bar > p.public-footer__copyright \"© 2026 Dynesis Tech. Tous droits réservé\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\"",
+   "msg": "the hero's content is 90px taller than the hero (scrollHeight 990, clientHeight 900): it spills out or scrolls inside it (SR-1)",
+   "fix": "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#root > div.flex.min-h-screen > footer.public-footer \"EntrepriseAgence logicielle premium axée\"",
+   "msg": "the section is 403px tall (0.4 screens), 497px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-screen > footer.public-footer \"EntrepriseAgence logicielle premium axée\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+   "msg": "the section is 1379px tall (1.5 screens), 421px short of two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+    "#offres section.tech-services \"OffresDes solutions d’ingénierie\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+   "msg": "the section is 505px tall (0.6 screens), 395px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 6 more like it: \"ExpertisesWeb, mobile, S\", \"InnovationL’intelligence\", \"Pourquoi Dynesis TechUn \") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+    "main#main-content > section.dt-section:nth-of-type(7) \"FAQLes questions qu’on nous pose souvent\"",
+    "main#main-content > section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenaire techn\"",
+    "main#main-content > section.dt-section.dt-section--blog \"BlogActualités & analyses techTous les a\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main#main-content > section.dt-section.dt-section--blog / main#main-content > section.dt-section.dt-section--cta",
+   "msg": "881px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+   "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--blog / main#main-content > section.dt-section.dt-section--cta"
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main#main-content > section.dt-section.dt-section--blog \"BlogActualités & analyses techTous les a\"",
+   "msg": "the content fills 8.6% of the section's height (85 of 977px): 55% or more (40% WARN) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--blog \"BlogActualités & analyses techTous les a\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+   "msg": "the screen at scroll 5400px (stride 6) shows 406px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section",
+    "neighbour"
+   ],
+   "wheres": [
+    "section#offres \"OffresDes solutions d’ingénierie calibré\"",
+    "#offres section.tech-services \"OffresDes solutions d’ingénierie\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#dt-blog-title \"Actualités & analyses tech\"",
+   "msg": "the screen at scroll 6300px (stride 7) shows 370px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#dt-blog-title \"Actualités & analyses tech\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+   "msg": "the screen at scroll 7931px (the top of section 10) shows 308px of section 9 and the content of 2 sections, over 24px each beside section 10: a screen shows one section (another may peek 8px, 24px WARN) (and 8 more like it: scroll 7200px, scroll 7808px, scroll 2700px) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet ?Parlez\"",
+    "main#main-content > section.dt-hero.hero > div.dt-stack \"Technologies maîtriséesReactNode.jsPytho\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root \"Aller au contenu principalServicesSites \"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Aller au contenu principalServicesSites \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 1 .wrap) (and 6 more like it: main#main-content > section.dt-hero.hero > div.dt-hero__bg, \"Logiciel premium,conçu p\", \"Logiciel premium,conçu p\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-hero.hero \"Logiciel premium,conçu pour votrecroissa\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > section.dt-hero.hero > div.dt-hero__bg",
+   "msg": "a box runs 0-1440px, outside the container lines of section 1 at 120-1320px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-hero.hero > div.dt-hero__bg"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main-content > section.dt-hero.hero > div.dt-stack \"Technologies maîtriséesReactNode.jsPytho\"",
+   "msg": "a box runs 0-1440px, outside the container lines of section 1 at 120-1320px: full width is for background layers and grounds only (and 20 more like it: \"TRANSFORMATION DIGITALE3\", \"TRANSFORMATION DIGITALE3\", \"3 MIN READIntégrer les A\") (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-hero.hero > div.dt-stack \"Technologies maîtriséesReactNode.jsPytho\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\"",
+   "msg": "4 text blocks start on a left line at x 180, 60px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (also \"Des ingénieurs expérimentés, un \", \"Performance mesurée\", \"Vitesse, SEO et accessibilité co\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "ul.dt-why__list > li.dt-why__item:nth-of-type(1) > div > h3 \"Équipe senior dédiée\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap.tech-services__container > div.tech-services__banner > div.tech-services__banner-text > h3.tech-services__banner-title \"Vous avez un projet d’envergure ou haute\"",
+   "msg": "3 text blocks start on a left line at x 153, 33px from the container's left: text starts on the container's left, or on one split line (x 630, 732, 834) (also \"Systèmes critiques, modèles IA p\", \"Cadrage & stratégie\") (and 3 more like it: x 140, x 196, x 112) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap.tech-services__container > div.tech-services__banner > div.tech-services__banner-text > h3.tech-services__banner-title \"Vous avez un projet d’envergure ou haute\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section.dt-hero.hero > div.dt-stack > div.wrap.dt-container > ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDockerKubern\"",
+   "msg": "a row of 7 items: its first item starts at 282px, the container's left line at 120px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section.dt-hero.hero > div.dt-stack > div.wrap.dt-container > ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDockerKubern\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-hero-grid \"TRANSFORMATION DIGITALE3 MIN READUne tra\"",
+   "msg": "a row of 3 items: its first item starts at 68px, the container's left line at 120px; its last item ends at 1372px, the container's right line at 1320px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-hero-grid \"TRANSFORMATION DIGITALE3 MIN READUne tra\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row \"3 MIN READIntégrer les Agents IA et LLM \"",
+   "msg": "a row of 4 items: its first item starts at 68px, the container's left line at 120px; its last item ends at 1372px, the container's right line at 1320px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--blog > section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row \"3 MIN READIntégrer les Agents IA et LLM \""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#expertises > div.wrap.dt-container > div.dt-formats.mo-mq > div.mo-mq__rail \"Sites vitrinesE-commerceApplications mob\"",
+   "msg": "a clipped carousel: 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#expertises > div.wrap.dt-container > div.dt-formats.mo-mq > div.mo-mq__rail \"Sites vitrinesE-commerceApplications mob\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(4) \"3 MIN READOptimisation Frontend : Passer\"",
+   "msg": "\"3 MIN READOptimisation Frontend \" ends at 1372px, past the container's right line at 1320px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section.featured-news-wrapper.dt-blog-embed > div.featured-news-container > div.featured-news-bottom-row > a.featured-news-mini-item:nth-of-type(4) \"3 MIN READOptimisation Frontend : Passer\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) \"DESIGN PRODUIT3 MIN READUn design produi\"",
+   "msg": "\"DESIGN PRODUIT3 MIN READUn desig\" ends at 1372px, past the container's right line at 1320px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(1) \"DESIGN PRODUIT3 MIN READUn design produi\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(2) \"CLOUD & DEVOPS4 MIN READArchitectures Cl\"",
+   "msg": "\"CLOUD & DEVOPS4 MIN READArchitec\" ends at 1372px, past the container's right line at 1320px (and 3 more like it: \"Un design produit que vo\", \"Optimisation Frontend : \", \"INGÉNIERIE LOGICIELLE\") (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.featured-news-container > div.featured-news-hero-grid > div.featured-news-hero-grid__stacked > a.featured-news-card.featured-news-card--stacked:nth-of-type(2) \"CLOUD & DEVOPS4 MIN READArchitectures Cl\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main#main-content > section.dt-section:nth-of-type(5) > div.wrap.dt-container \"InnovationL’intelligence artificielle au\"",
+   "msg": "the two columns of the split start 9px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section:nth-of-type(5) > div.wrap.dt-container \"InnovationL’intelligence artificielle au\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main#main-content > section.dt-section:nth-of-type(7) > div.wrap.dt-container \"FAQLes questions qu’on nous pose souvent\"",
+   "msg": "the two columns of the split start 9px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section:nth-of-type(7) > div.wrap.dt-container \"FAQLes questions qu’on nous pose souvent\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main#main-content > section.dt-hero.hero > div.wrap.dt-container \"Logiciel premium,conçu pour votrecroissa\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 752, on none of the split lines 630 (k=5), 732 (k=6), 834 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-hero.hero > div.wrap.dt-container \"Logiciel premium,conçu pour votrecroissa\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main#main-content > section.dt-section.dt-section--soft > div.wrap.dt-container \"Pourquoi Dynesis TechUn partenaire techn\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 752, on none of the split lines 630 (k=5), 732 (k=6), 834 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main#main-content > section.dt-section.dt-section--soft > div.wrap.dt-container \"Pourquoi Dynesis TechUn partenaire techn\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\"",
+   "msg": "at the end of the page the fixed bar covers \"Abonnez-vous pour recevoir nos d\": the page cannot scroll further, so it stays under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div#root > div.flex.min-h-screen > div.cookie-consent \"🍪 Nous utilisons des cookies RGPD / Pri\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(1) > div.featured-news-card__bottom > h3.featured-news-card__title \"Une transformation digitale qui ne casse\"",
+   "msg": "h3 headings in 4 sizes, 16.5px (\"Équipe senior dédiée\") to 21.6px (x1.31)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(1) > div.featured-news-card__bottom > h3.featured-news-card__title \"Une transformation digitale qui ne casse\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.dt-dash__main > div.dt-dash__kpis > div.dt-kpi:nth-of-type(1) > strong \"12\"",
+   "msg": "body text over a effect reads at 1.0:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"98 %\", \"99,9 %\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.dt-dash__main > div.dt-dash__kpis > div.dt-kpi:nth-of-type(1) > strong \"12\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(2) > div.featured-news-card__badge > span \"DÉVELOPPEMENT WEB & MOBILE\"",
+   "msg": "body text over a effect reads at 1.0:1 at its worst tenth (needs 4.5:1), on a busy ground (and 4 more like it: \"3 MIN READ\", \"3 MIN READ\", \"© 2026 Dynesis Tech. Tou\", \"Politique de confidentia\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.featured-news-hero-grid > a.featured-news-card.featured-news-card--tall:nth-of-type(2) > div.featured-news-card__badge > span \"DÉVELOPPEMENT WEB & MOBILE\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.dt-hero.hero div.dt-hero-visual \"DYNESIS TECHDashboardProjetsÉqui\"",
+   "msg": "starts at x 752; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.dt-hero.hero div.dt-hero-visual \"DYNESIS TECHDashboardProjetsÉqui\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.dt-hero.hero ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDock\"",
+   "msg": "starts at x 282; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.dt-hero.hero ul.dt-stack__list \"ReactNode.jsPythonMongoDBAWSDock\""
+   ]
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#expertises ul.mo-mq__track \"Sites vitrinesE-commerceApplicat\"",
+   "msg": "runs from x 120 out to the right viewport edge; the left side stays at 120",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#expertises ul.mo-mq__track \"Sites vitrinesE-commerceApplicat\""
+   ]
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#expertises ul.mo-mq__track.mo-mq__clone \"Sites vitrinesE-commerceApplicat\"",
+   "msg": "runs from x 2851.5 out to the right viewport edge; the left side stays at 120",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#expertises ul.mo-mq__track.mo-mq__clone \"Sites vitrinesE-commerceApplicat\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.dt-section.dt-section--soft figure.dt-report \"Rapport qualité live98Performanc\"",
+   "msg": "starts at x 752; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--soft figure.dt-report \"Rapport qualité live98Performanc\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.dt-section div.dt-ai__media \"Lire la vidéo de présentation\"",
+   "msg": "starts at x 752; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.dt-section div.dt-ai__media \"Lire la vidéo de présentation\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#offres h3.tech-services__banner-title \"Vous avez un projet d’envergure \"",
+   "msg": "starts at x 153; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#offres h3.tech-services__banner-title \"Vous avez un projet d’envergure \""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#offres p.tech-services__banner-desc \"Systèmes critiques, modèles IA p\"",
+   "msg": "starts at x 153; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#offres p.tech-services__banner-desc \"Systèmes critiques, modèles IA p\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.dt-section dl.dt-faq__list \"Combien coûte un projet ?Nos off\"",
+   "msg": "starts at x 752; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.dt-section dl.dt-faq__list \"Combien coûte un projet ?Nos off\""
+   ]
+  },
+  {
+   "check": "spill",
+   "where": "section.dt-section.dt-section--blog h3.featured-news-card__title \"Une transformation digitale qui \"",
+   "msg": "x 90 to 497.4, the page runs 120 to 1320",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--blog h3.featured-news-card__title \"Une transformation digitale qui \""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "section.dt-section.dt-section--blog h3.featured-news-card__title \"Des apps web et mobile pensées p\"",
+   "msg": "starts at x 561.4; the lines are 120 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--blog h3.featured-news-card__title \"Des apps web et mobile pensées p\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#expertises section.dt-section \"ExpertisesWeb, mobile, SaaS, IA \"",
+   "msg": "1272px, 1.41 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#expertises section.dt-section \"ExpertisesWeb, mobile, SaaS, IA \""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+   "msg": "791px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+   "msg": "791px, 0.88 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+   ]
+  },
+  {
+   "check": "neighbour-ground",
+   "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+   "msg": "framed, 109px of section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"'s ground shows",
+   "fix": "end the ground with the section",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour-ground"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"",
+   "msg": "791px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"",
+   "msg": "791px, 0.88 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.dt-section section.dt-section \"InnovationL’intelligence artific\"",
+   "msg": "746px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.dt-section section.dt-section \"InnovationL’intelligence artific\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.dt-section section.dt-section \"InnovationL’intelligence artific\"",
+   "msg": "746px, 0.83 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.dt-section section.dt-section \"InnovationL’intelligence artific\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.dt-section section.dt-section \"InnovationL’intelligence artific\"",
+   "msg": "framed, 13px of #offres section.tech-services \"OffresDes solutions d’ingénierie\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.dt-section section.dt-section \"InnovationL’intelligence artific\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\"",
+   "msg": "951px, 1.06 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.dt-section.dt-section--blog section.dt-section.dt-section--blog \"BlogActualités & analyses techTo\"",
+   "msg": "977px, 1.09 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--blog section.dt-section.dt-section--blog \"BlogActualités & analyses techTo\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\"",
+   "msg": "505px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\"",
+   "msg": "505px, 0.56 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--cta section.dt-section.dt-section--cta \"Prêt à donner vie à votre projet\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\"",
+   "msg": "framed, 66px of section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--soft section.dt-section.dt-section--soft \"Pourquoi Dynesis TechUn partenai\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\"",
+   "msg": "framed, 53px of section.dt-section section.dt-section \"InnovationL’intelligence artific\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.dt-section.dt-section--dark section.dt-section.dt-section--dark \"MéthodeDe l’idée à la mise en li\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\"",
+   "msg": "framed, 66px of section.dt-section.dt-section--blog section.dt-section.dt-section--blog \"BlogActualités & analyses techTo\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.dt-section section.dt-section \"FAQLes questions qu’on nous pose\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.dt-hero.hero section.dt-hero.hero \"Logiciel premium,conçu pour votr\"",
+   "msg": "ends at y 1548, past the fold (844): 1.83 screens tall",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.dt-hero.hero section.dt-hero.hero \"Logiciel premium,conçu pour votr\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "copy-fact",
+   "where": "h1#dt-hero-title \"Logiciel premium, conçu pour votre crois\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "h1#dt-hero-title \"Logiciel premium, conçu pour votre crois\""
+   ],
+   "reason": "The first screen shows four figures (24 h, 90+, 100 %, 3 mois) in the hero's band; the dealt counter-rolls moment splits their digits into strips, so the text reads as a jumble to the checker."
+  },
+  {
+   "check": "street-number",
+   "where": "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"25 rue de Ponthieu\"",
+   "msg": "a street with its house number: \"25 rue de Ponthieu\"; a real door, which the brief does not give",
+   "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "street-number"
+   ],
+   "wheres": [
+    "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"25 rue de Ponthieu\""
+   ],
+   "reason": "The client's real office address, already published in their footer content; not an invented door."
+  },
+  {
+   "check": "postcode",
+   "where": "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"75008 Paris\"",
+   "msg": "a postcode with its town: \"75008 Paris\"; with the street it points at one building, which the brief does not give",
+   "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "postcode"
+   ],
+   "wheres": [
+    "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > span.public-footer__item:nth-of-type(1) \"75008 Paris\""
+   ],
+   "reason": "The client's real postcode (75008 Paris), part of their published business address."
+  },
+  {
+   "check": "phone-number",
+   "where": "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > a.public-footer__item.public-footer__item--link:nth-of-type(2) \"07 68 23 54 81\"",
+   "msg": "a phone number with its area code: \"07 68 23 54 81\"; a visitor can dial it and reach a stranger (and in the same element: \"tel:+33768235481\")",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.public-footer__grid > div.public-footer__col:nth-of-type(4) > div.public-footer__col-body > a.public-footer__item.public-footer__item--link:nth-of-type(2) \"07 68 23 54 81\""
+   ],
+   "reason": "The client's real business phone, already published on their site; not a stand-in number."
+  }
+ ],
+ "warnCount": 44,
+ "at": "2026-12-05T02:25:00.911Z",
+ "openTold": true
+}

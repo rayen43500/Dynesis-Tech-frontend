@@ -38,14 +38,7 @@
   display: none;
 }
 
-.privacy-hero .andela-nav__link,
-.privacy-hero .andela-nav__logo-text {
-  color: #ffffff;
-}
-
-.privacy-hero .andela-nav__logo-mark {
-  background: linear-gradient(135deg, rgba(8, 124, 240, 0.9) 0%, rgba(0, 86, 179, 0.9) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
+.privacy-hero .andela-nav__link {
   color: #ffffff;
 }
 

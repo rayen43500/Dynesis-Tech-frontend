@@ -1,238 +1,103 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { BRAND_LOGO } from '../../brand/logo';
 import './splash-screen.css';
 
 interface SplashScreenProps {
-  /** Target animation duration in ms (default: 1600ms) */
+  /** Minimum time the brand intro stays on screen, in ms (default 1100). */
   minDuration?: number;
-  /** Force show on mount (default: true) */
+  /** Show the intro on mount (default true). */
   enabled?: boolean;
 }
 
+const EXIT_MS = 700;
+
 /**
- * 3D Creative Rotating Crystal Cube Component
- * Features true CSS 3D transforms (preserve-3d), 6 translucent glass faces,
- * inner glowing singularity core with counter-rotating quantum crystal,
- * dynamic multi-axis tumbling (avant, gauche, arrière), gyroscopic orbital rings,
- * and reactive 3D floor shadow.
+ * Brand intro shown once per session: the client's TD mark settles in, the
+ * "DYNESISTECH / SOFTWARE ENGINEERING" block slides out from behind it, a hairline
+ * fills, then the panel lifts away like a curtain.
+ * Click, tap or any key skips it. Transform / opacity / clip-path only.
  */
-function CreativeRotatingCube3D() {
-  return (
-    <div className="dynesis-cube-viewport" aria-hidden="true">
-      {/* Dynamic 3D Floor Shadow */}
-      <div className="dynesis-cube-floor-shadow" />
+export function SplashScreen({ minDuration = 1100, enabled = true }: SplashScreenProps) {
+  const [phase, setPhase] = useState<'in' | 'out' | 'gone'>(enabled ? 'in' : 'gone');
+  const leaving = useRef(false);
 
-      {/* Gyroscopic Orbital Rings */}
-      <div className="dynesis-orbital-system">
-        <div className="dynesis-orbital-ring dynesis-orbital-ring--primary">
-          <span className="dynesis-orbital-photon dynesis-orbital-photon--cyan" />
-        </div>
-        <div className="dynesis-orbital-ring dynesis-orbital-ring--secondary">
-          <span className="dynesis-orbital-photon dynesis-orbital-photon--blue" />
-        </div>
-      </div>
-
-      {/* 3D Perspective Stage */}
-      <div className="dynesis-cube-stage">
-        {/* Levitation & Spatial Tumbling Pivot */}
-        <div className="dynesis-cube-levitator">
-          <div className="dynesis-cube-tumbler">
-            {/* Outer Translucent Glass Faces (84px x 84px) */}
-            <div className="dynesis-face dynesis-face--front">
-              <span className="dynesis-face-glass-glare" />
-              <span className="dynesis-face-crosshair" />
-              <span className="dynesis-face-node tl" />
-              <span className="dynesis-face-node tr" />
-              <span className="dynesis-face-node bl" />
-              <span className="dynesis-face-node br" />
-            </div>
-
-            <div className="dynesis-face dynesis-face--back">
-              <span className="dynesis-face-glass-glare" />
-              <span className="dynesis-face-crosshair" />
-              <span className="dynesis-face-node tl" />
-              <span className="dynesis-face-node tr" />
-              <span className="dynesis-face-node bl" />
-              <span className="dynesis-face-node br" />
-            </div>
-
-            <div className="dynesis-face dynesis-face--right">
-              <span className="dynesis-face-glass-glare" />
-              <span className="dynesis-face-crosshair" />
-              <span className="dynesis-face-node tl" />
-              <span className="dynesis-face-node tr" />
-              <span className="dynesis-face-node bl" />
-              <span className="dynesis-face-node br" />
-            </div>
-
-            <div className="dynesis-face dynesis-face--left">
-              <span className="dynesis-face-glass-glare" />
-              <span className="dynesis-face-crosshair" />
-              <span className="dynesis-face-node tl" />
-              <span className="dynesis-face-node tr" />
-              <span className="dynesis-face-node bl" />
-              <span className="dynesis-face-node br" />
-            </div>
-
-            <div className="dynesis-face dynesis-face--top">
-              <span className="dynesis-face-glass-glare" />
-              <span className="dynesis-face-crosshair" />
-              <span className="dynesis-face-node tl" />
-              <span className="dynesis-face-node tr" />
-              <span className="dynesis-face-node bl" />
-              <span className="dynesis-face-node br" />
-            </div>
-
-            <div className="dynesis-face dynesis-face--bottom">
-              <span className="dynesis-face-glass-glare" />
-              <span className="dynesis-face-crosshair" />
-              <span className="dynesis-face-node tl" />
-              <span className="dynesis-face-node tr" />
-              <span className="dynesis-face-node bl" />
-              <span className="dynesis-face-node br" />
-            </div>
-
-            {/* Inner Quantum Singularity Core */}
-            <div className="dynesis-cube-core-anchor">
-              <div className="dynesis-core-energy-orb" />
-              <div className="dynesis-inner-crystal">
-                <div className="dynesis-inner-face in-front" />
-                <div className="dynesis-inner-face in-back" />
-                <div className="dynesis-inner-face in-right" />
-                <div className="dynesis-inner-face in-left" />
-                <div className="dynesis-inner-face in-top" />
-                <div className="dynesis-inner-face in-bottom" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const STAGES = [
-  { at: 0, text: 'Initialisation du système...' },
-  { at: 32, text: 'Chargement des modules interactifs...' },
-  { at: 68, text: 'Synchronisation de l’écosystème Dynesis...' },
-  { at: 92, text: 'Finalisation du rendu...' },
-  { at: 100, text: 'Prêt' }
-];
-
-export function SplashScreen({ minDuration = 1600, enabled = true }: SplashScreenProps) {
-  const [isVisible, setIsVisible] = useState<boolean>(enabled);
-  const [isExiting, setIsExiting] = useState<boolean>(false);
-  const [progress, setProgress] = useState<number>(0);
-  const [statusMessage, setStatusMessage] = useState<string>(STAGES[0].text);
+  const leave = useCallback(() => {
+    if (leaving.current) return;
+    leaving.current = true;
+    setPhase('out');
+    window.setTimeout(() => setPhase('gone'), EXIT_MS);
+  }, []);
 
   useEffect(() => {
-    if (!enabled) {
-      setIsVisible(false);
-      return;
-    }
+    if (!enabled) return;
+    const start = performance.now();
+    let timer: number | undefined;
 
-    const startTime = performance.now();
-    let frameId: number;
-    let exitTimeout: ReturnType<typeof setTimeout> | undefined;
-
-    const tick = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const linearPct = Math.min(elapsed / minDuration, 1);
-      // Quad ease-out: smooth progression
-      const eased = 1 - Math.pow(1 - linearPct, 1.8);
-      const currentPct = Math.min(Math.round(eased * 100), 100);
-
-      setProgress(currentPct);
-
-      const activeStage = [...STAGES].reverse().find((s) => currentPct >= s.at);
-      if (activeStage) {
-        setStatusMessage(activeStage.text);
-      }
-
-      if (linearPct < 1) {
-        frameId = requestAnimationFrame(tick);
-      } else {
-        exitTimeout = setTimeout(() => {
-          setIsExiting(true);
-          setTimeout(() => {
-            setIsVisible(false);
-          }, 650);
-        }, 180);
-      }
+    // Leave once the page has loaded AND the intro has played its minimum time.
+    const schedule = () => {
+      const wait = Math.max(0, minDuration - (performance.now() - start));
+      timer = window.setTimeout(leave, wait);
     };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
 
-    frameId = requestAnimationFrame(tick);
+    // Never hold the visitor longer than 2.6 s, even on a slow network.
+    const cap = window.setTimeout(leave, 2600);
+
+    const onKey = () => leave();
+    window.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('dt-splash-lock');
 
     return () => {
-      cancelAnimationFrame(frameId);
-      if (exitTimeout) clearTimeout(exitTimeout);
+      window.removeEventListener('load', schedule);
+      window.removeEventListener('keydown', onKey);
+      window.clearTimeout(timer);
+      window.clearTimeout(cap);
     };
-  }, [enabled, minDuration]);
+  }, [enabled, minDuration, leave]);
 
-  if (!isVisible) {
-    return null;
-  }
+  useEffect(() => {
+    if (phase !== 'in') document.documentElement.classList.remove('dt-splash-lock');
+  }, [phase]);
+
+  if (phase === 'gone') return null;
 
   return (
-    <aside
-      className={`dynesis-splash-root ${isExiting ? 'dynesis-splash-root--exiting' : ''}`}
-      aria-hidden={isExiting}
+    <div
+      className={`dt-splash${phase === 'out' ? ' dt-splash--out' : ''}`}
       role="status"
-      aria-live="polite"
       aria-label="Chargement de Dynesis Tech"
+      onClick={leave}
+      style={{ ['--dt-splash-min' as string]: `${minDuration}ms` }}
     >
-      {/* Ambient Cyber Canvas */}
-      <div className="dynesis-splash-backdrop">
-        <div className="dynesis-splash-aurora-1" />
-        <div className="dynesis-splash-aurora-2" />
-        <div className="dynesis-splash-grid-mesh" />
-      </div>
+      <div className="dt-splash__glow" aria-hidden="true" />
 
-      {/* Center Cinematic Stage */}
-      <div className="dynesis-splash-centerpiece">
-        {/* Creative Rotating 3D Crystal Cube */}
-        <CreativeRotatingCube3D />
-
-        {/* Brand Typographic Identity */}
-        <div className="dynesis-splash-brand-heading">
-          <div className="dynesis-splash-brand-title">
-            <span className="dynesis-splash-brand-name">DYNESIS</span>
-            <span className="dynesis-splash-brand-highlight">TECH</span>
-          </div>
-          <p className="dynesis-splash-brand-motto">
-            DES IDÉES À L&apos;IMPACT
-          </p>
+      <div className="dt-splash__center">
+        <div className="dt-splash__logo">
+          <img
+            className="dt-splash__mark"
+            src={BRAND_LOGO.markOnDark}
+            alt=""
+            width={216}
+            height={160}
+            decoding="async"
+          />
+          <span className="dt-splash__mask">
+            <img
+              className="dt-splash__word"
+              src={BRAND_LOGO.wordmarkOnDark}
+              alt={BRAND_LOGO.alt}
+              width={618}
+              height={96}
+              decoding="async"
+            />
+          </span>
         </div>
 
-        {/* Dynamic Progress Indicator */}
-        <div className="dynesis-splash-meter-wrapper">
-          <div
-            className="dynesis-splash-meter-rail"
-            role="progressbar"
-            aria-valuenow={progress}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <div
-              className="dynesis-splash-meter-fill"
-              style={{ width: `${progress}%` }}
-            >
-              <div className="dynesis-splash-meter-lead" />
-            </div>
-          </div>
-          <div className="dynesis-splash-meter-stats">
-            <span className="dynesis-splash-meter-status">{statusMessage}</span>
-            <span className="dynesis-splash-meter-pct">{String(progress).padStart(2, '0')}%</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Submark / System Chip */}
-      <div className="dynesis-splash-footer">
-        <span className="dynesis-splash-footer-badge">
-          <span className="dynesis-splash-footer-dot" />
-          ARCHITECTURE LOGICIELLE HAUTE PERFORMANCE
+        <span className="dt-splash__bar" aria-hidden="true">
+          <span className="dt-splash__bar-fill" />
         </span>
       </div>
-    </aside>
+    </div>
   );
 }

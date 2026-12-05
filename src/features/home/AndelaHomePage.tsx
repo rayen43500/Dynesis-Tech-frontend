@@ -1,25 +1,36 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useHomePageContent, useBrandingContent } from '../../shared/hooks/useSiteContent';
+import { ArrowRight, CalendarDays, Check, Code2, Layers, ShieldCheck } from 'lucide-react';
+
+const HERO_FEATURE_ICONS = [Layers, Code2, ShieldCheck];
+
+import { useHomePageContent } from '../../shared/hooks/useSiteContent';
 import { usePublicPricingPlans, type PricingPlan } from '../pricing/pricingHooks';
 import { DynamicCustomSections } from '../../shared/ui/content/DynamicCustomSections';
-import { HomeMethodSection } from './HomeMethodSection';
-import { HomeWhyDynesisSection } from './HomeWhyDynesisSection';
 import { FeaturedNewsBlog } from '../blog/FeaturedNewsBlog';
-import { NeuralTechBackground } from './NeuralTechBackground';
-import { DynesisCloudShowcase } from './DynesisCloudShowcase';
-import { HomeAISimulation } from './HomeAISimulation';
-import { HomeSecuritySimulation } from './HomeSecuritySimulation';
+import {
+  AIShowcase,
+  FAQSection,
+  FinalCTA,
+  HeroVisual,
+  ProcessSection,
+  SectionHeader,
+  ServicesGrid,
+  StatsBand,
+  TechStrip,
+  Testimonials,
+  WhySection
+} from './landing/HomeSections';
 
 import './andela-home.css';
 import './home-services.css';
+import './landing/landing.css';
 
 function isVideoUrl(url?: string): boolean {
   if (!url) return false;
   return /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(url) || url.includes('/video/upload/');
 }
-
 
 const DEFAULT_PLANS: PricingPlan[] = [
   {
@@ -90,345 +101,199 @@ const DEFAULT_PLANS: PricingPlan[] = [
   }
 ];
 
-const DEFAULT_TESTIMONIALS = [
-  {
-    quote: '« Dynesis a insufflé une rigueur exceptionnelle et une clarté totale à notre roadmap. Nous avons déployé notre produit dans les délais, avec un niveau de finition plébiscité par nos parties prenantes. »',
-    name: 'Olivia M.',
-    role: 'LEAD PRODUIT • SAAS',
-    initial: 'O'
-  },
-  {
-    quote: '« Une communication limpide, une culture de l’excellence et une rigueur technique sans faille. L’expérience a atteint un standard d’ingénierie digne des plus grands leaders technologiques dès le premier jour. »',
-    name: 'Daniel R.',
-    role: 'CTO • FINTECH',
-    initial: 'D'
-  },
-  {
-    quote: '« Ils nous ont permis d\'accélérer notre mise sur le marché sans jamais compromettre la pérennité architecturale. Le passage de témoin s’est fait en toute fluidité, et la base de code demeure exemplaire. »',
-    name: 'Sofia A.',
-    role: 'ENGINEERING MANAGER • B2B',
-    initial: 'S'
-  },
-  {
-    quote: '« Un partenaire stratégique rare. Cadrage millimétré, transparence absolue et livraisons d\'une qualité constante semaine après semaine. Notre retour sur investissement a été immédiat. »',
-    name: 'Michael T.',
-    role: 'FONDATEUR • STARTUP',
-    initial: 'M'
-  }
-];
-
-const ROTATING_WORDS = [
-  'croissance.',
-  'performance.',
-  'innovation.',
-  'excellence.',
-  'succès.'
-];
-
 export function AndelaHomePage() {
   const content = useHomePageContent();
-  const branding = useBrandingContent();
-
-  const [wordIndex, setWordIndex] = useState(0);
-  const [fadeState, setFadeState] = useState<'in' | 'out'>('in');
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setFadeState('out');
-      setTimeout(() => {
-        setWordIndex((prev: number) => (prev + 1) % ROTATING_WORDS.length);
-        setFadeState('in');
-      }, 350);
-    }, 2800);
-    return () => clearInterval(interval);
-  }, []);
-
-  const rawHeadline1 = content.headline1 || 'Logiciel premium,';
-  const rawHeadline2 = content.headline2 || 'conçu pour votre croissance.';
-  const heroDescription = content.subheading || 'Nous concevons des produits numériques de haute précision, rapides, fiables et taillés pour l’échelle — du cadrage stratégique au déploiement en production.';
+  const { t } = useTranslation();
 
   const heroBgVideo = content.heroBackgroundVideo || (isVideoUrl(content.heroBackgroundImage) ? content.heroBackgroundImage : '');
   const heroBgImage = isVideoUrl(content.heroBackgroundImage) ? '' : content.heroBackgroundImage;
-  const showcaseBgVideo = content.showcaseBackgroundVideo || (isVideoUrl(content.showcaseBackgroundImage) ? content.showcaseBackgroundImage : '');
-  const showcaseBgImage = isVideoUrl(content.showcaseBackgroundImage) ? '' : content.showcaseBackgroundImage;
 
-  const testimonialsList = (content.testimonials && content.testimonials.length >= 4)
-    ? content.testimonials.slice(0, 4).map((item, idx) => ({
-        quote: item.quote.startsWith('«') ? item.quote : `« ${item.quote.replace(/^["']|["']$/g, '').trim()} »`,
-        name: item.name,
-        role: item.role.toUpperCase().replace(/\s*·\s*/g, ' • '),
-        initial: item.name.charAt(0) || DEFAULT_TESTIMONIALS[idx]?.initial || 'D'
-      }))
-    : DEFAULT_TESTIMONIALS;
+  // Highlight the last word of the headline in brand blue (e.g. « croissance. »).
+  const headWords = (content.headline2 || '').trim().split(/\s+/);
+  const headLast = headWords.pop() || '';
+  const headLead = headWords.join(' ');
+
+  const testimonials = (content.testimonials || [])
+    .filter((item) => item.quote.trim() && item.name.trim())
+    .slice(0, 3);
 
   return (
-    <div className="tech-page">
-      <main>
-        {/* (A) HERO SECTION */}
-        <section
-          className={`tech-hero${(heroBgVideo || heroBgImage) ? ' tech-hero--has-custom-bg' : ' tech-hero--neural'}`}
-          style={heroBgImage && !heroBgVideo ? { backgroundImage: `url("${heroBgImage}")` } : undefined}
-        >
-          {heroBgVideo ? (
-            <div className="tech-hero__bg-video-wrap" aria-hidden="true">
-              <video
-                className="tech-hero__bg-video"
-                src={heroBgVideo}
-                poster={heroBgImage || undefined}
-                autoPlay
-                loop
-                muted
-                playsInline
-              />
-              <div className="tech-hero__bg-video-overlay" />
-            </div>
-          ) : heroBgImage ? (
-            <div className="tech-hero__bg-video-wrap" aria-hidden="true">
-              <img
-                className="tech-hero__bg-img"
-                src={heroBgImage}
-                alt=""
-                loading="eager"
-              />
-              <div className="tech-hero__bg-video-overlay" />
-            </div>
-          ) : (
-            <NeuralTechBackground />
-          )}
-          <div className="tech-hero__container">
-            {/* Technical Copy */}
-            <div className="tech-hero__copy">
-              <div className="tech-hero__dot-grid" aria-hidden="true" />
-
-              <h1 className="tech-hero__title">
-                <span className="tech-hero__line">Logiciel premium,</span>
-                <span className="tech-hero__line">conçu pour</span>
-                <span className="tech-hero__line">
-                  votre{' '}
-                  <span className={`tech-hero__rotating-word tech-hero__rotating-word--${fadeState}`}>
-                    {ROTATING_WORDS[wordIndex]}
-                  </span>
-                </span>
-              </h1>
-
-              <p className="tech-hero__sub">
-                {heroDescription}
-              </p>
-
-              <div className="tech-hero__actions">
-                <Link to={content.button1Href || '/contact'} className="tech-btn tech-btn--primary">
-                  {content.button1 || 'RÉSERVER UN APPEL DÉCOUVERTE'} <span className="tech-btn__arrow">→</span>
-                </Link>
-                <Link to={content.button2Href || '/services'} className="tech-btn tech-btn--secondary">
-                  {content.button2 || 'EXPLORER NOTRE EXPERTISE'}
-                </Link>
-              </div>
-            </div>
+    <>
+      {/* HERO */}
+      <section className="dt-hero hero" data-enter aria-labelledby="dt-hero-title">
+        {heroBgVideo ? (
+          <div className="dt-hero__media" aria-hidden="true">
+            <video src={heroBgVideo} poster={heroBgImage || undefined} autoPlay loop muted playsInline preload="metadata" />
           </div>
-        </section>
-
-        {/* KEY STATS PROOF BAR */}
-        <section className="tech-stats" aria-label="Chiffres clés">
-          <div className="tech-stats__container">
-            <div className="tech-stat-col">
-              <span className="tech-stat-val">50+</span>
-              <span className="tech-stat-lbl">CLIENTS ACCOMPAGNÉS</span>
-            </div>
-            <div className="tech-stat-col">
-              <span className="tech-stat-val">100+</span>
-              <span className="tech-stat-lbl">PROJETS DÉPLOYÉS</span>
-            </div>
-            <div className="tech-stat-col">
-              <span className="tech-stat-val">5+</span>
-              <span className="tech-stat-lbl">ANNÉES D’EXPERTISE</span>
-            </div>
-            <div className="tech-stat-col tech-stat-col--highlight">
-              <span className="tech-stat-val tech-stat-val--blue">99%</span>
-              <span className="tech-stat-lbl">TAUX DE SATISFACTION</span>
-            </div>
+        ) : heroBgImage ? (
+          <div className="dt-hero__media" aria-hidden="true">
+            <img src={heroBgImage} alt="" decoding="async" />
           </div>
-        </section>
+        ) : null}
+        <div className="dt-hero__bg" aria-hidden="true" />
 
-        {/* (A) NOS SOLUTIONS & SERVICES */}
-        <HomePricingSection />
+        <div className="wrap dt-container dt-hero__grid">
+          <div className="dt-hero__copy">
+            <h1 className="dt-h1" id="dt-hero-title">
+              <span className="dt-h1__line">{content.headline1}</span>
+              {headLead ? <span className="dt-h1__line">{headLead}</span> : null}
+              <span className="dt-accent">{headLast}</span>
+            </h1>
+            <p className="dt-hero__sub">{content.subheading}</p>
 
-        {/* (B) NOTRE MÉTHODOLOGIE */}
-        <HomeMethodSection
-          backgroundImage={showcaseBgImage}
-          backgroundVideo={showcaseBgVideo}
-        />
-
-        {/* (C) POURQUOI DYNESISTECH */}
-        <HomeWhyDynesisSection />
-
-        {/* (D) SIMULATION IA INNOVANTE */}
-        <HomeAISimulation />
-
-        {/* (E) SIMULATION CYBER-SÉCURITÉ ZERO-TRUST */}
-        <HomeSecuritySimulation />
-
-        {/* (F) DYNESIS CLOUD SHOWCASE */}
-        <DynesisCloudShowcase />
-
-        {/* (G) TÉMOIGNAGES & CONFIANCE */}
-        <section className="tech-testimonials" id="avis" aria-label="Témoignages & Confiance">
-          <div className="tech-testimonials__container">
-            <header className="tech-testimonials__header">
-              <div className="tech-section-tag-wrapper">
-                <span className="tech-section-tag">(G) — TÉMOIGNAGES & CONFIANCE</span>
-                <div className="tech-section-tag-line" aria-hidden="true" />
-              </div>
-              <h2 className="tech-section-title">
-                {content.testimonialsHeading || 'La confiance de nos partenaires, le reflet de notre exigence'}
-              </h2>
-            </header>
-
-            <div className="tech-testimonials__grid">
-              {testimonialsList.map((item, index) => (
-                <article key={`${item.name}-${index}`} className="tech-testimonial-card">
-                  <div className="tech-testimonial-card__stars" aria-label="5 étoiles">
-                    ★★★★★
-                  </div>
-                  <p className="tech-testimonial-card__quote">{item.quote}</p>
-                  <div className="tech-testimonial-card__author">
-                    <div className="tech-testimonial-card__avatar" aria-hidden="true">
-                      {item.initial}
-                    </div>
-                    <div className="tech-testimonial-card__meta">
-                      <div className="tech-testimonial-card__name-row">
-                        <span className="tech-testimonial-card__name">{item.name}</span>
-                        <span className="tech-testimonial-card__check" title="Client vérifié">✓</span>
-                      </div>
-                      <span className="tech-testimonial-card__role">{item.role}</span>
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <div className="dt-hero__actions">
+              <Link to={content.button1Href || '/contact'} className="dt-btn dt-btn--primary dt-btn--lg">
+                {content.button1} <ArrowRight size={18} aria-hidden />
+              </Link>
+              <Link to={content.button2Href || '/contact'} className="dt-btn dt-btn--outline dt-btn--lg">
+                <CalendarDays size={18} aria-hidden className="dt-btn__lead" /> {content.button2}
+              </Link>
             </div>
+
+            <ul className="dt-hero__features" aria-label={t('home.hero.featuresAria')}>
+              {content.features.filter(Boolean).map((feature, i) => {
+                const Icon = HERO_FEATURE_ICONS[i % HERO_FEATURE_ICONS.length];
+                return (
+                  <li key={feature}>
+                    <Icon size={22} strokeWidth={1.8} aria-hidden />
+                    <span>{feature}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </section>
 
-        {/* (H) FEATURED NEWS & BLOG */}
-        <FeaturedNewsBlog
-          sectionTitle="Actualités & Analyses Technologiques"
-          recentlyPublishedLabel="Consulter tous les articles"
-          recentlyPublishedHref="/blog"
-        />
+          <HeroVisual />
+        </div>
 
-        <DynamicCustomSections />
-      </main>
-    </div>
+        {/* The client's header mockup: copy + laptop, the logo row and the figures band as one hero. */}
+        <TechStrip />
+        <StatsBand />
+      </section>
+
+      <ServicesGrid />
+      <WhySection />
+      <ProcessSection />
+      <AIShowcase />
+
+      <HomePricingSection />
+
+      <Testimonials heading={content.testimonialsHeading} items={testimonials} />
+
+      <FAQSection />
+
+      <section className="dt-section dt-section--blog" aria-labelledby="dt-blog-title">
+        <div className="wrap dt-container">
+          <div className="dt-split-head">
+            <SectionHeader id="dt-blog-title" eyebrow={t('landing.blog.eyebrow')} title={t('landing.blog.title')} />
+            <Link to="/blog" className="dt-link-arrow">
+              {t('landing.blog.all')} <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+        </div>
+        <FeaturedNewsBlog showSectionHeader={false} className="dt-blog-embed" />
+      </section>
+
+      <DynamicCustomSections />
+
+      <FinalCTA />
+    </>
   );
 }
 
 function ServiceCard({ plan, index }: { plan: PricingPlan; index: number }) {
-  const indexStr = String(index + 1).padStart(2, '0');
-  const isRecommended = plan.category === 'blockchain' || plan.highlighted || !!plan.badgeLabel;
-  const badgeText = plan.badgeLabel || 'RECOMMANDÉ';
-
-  const priceParts = plan.price ? plan.price.split(' ') : [];
-  const priceDisplay = plan.price || '';
-  const priceNote = plan.priceNote || (plan.price !== 'Sur devis' ? '/projet' : '');
+  const { t } = useTranslation();
+  const isRecommended = plan.highlighted || !!plan.badgeLabel;
+  const badgeText = plan.badgeLabel || t('landing.offers.recommended');
+  const priceNote = plan.priceNote ?? '';
 
   return (
     <article className={`tech-svc-card${isRecommended ? ' tech-svc-card--recommended' : ''}`}>
-      {isRecommended ? (
-        <div className="tech-svc-card__badge">{badgeText}</div>
-      ) : null}
+      {isRecommended ? <div className="tech-svc-card__badge">{badgeText}</div> : null}
 
       <div className="tech-svc-card__top">
         <h3 className="tech-svc-card__title">{plan.name}</h3>
-        <span className="tech-svc-card__index">{indexStr}</span>
+        <span className="tech-svc-card__index">{String(index + 1).padStart(2, '0')}</span>
       </div>
 
       <p className="tech-svc-card__desc">{plan.description}</p>
 
       <div className="tech-svc-card__pricing">
-        <span className="tech-svc-card__amount">{priceDisplay}</span>
+        <span className="tech-svc-card__amount">{plan.price}</span>
         {priceNote ? <span className="tech-svc-card__unit">{priceNote}</span> : null}
       </div>
 
       <ul className="tech-svc-card__features">
-        {plan.features.filter((f) => f.included).map((feat, i) => (
-          <li key={i} className="tech-svc-card__feature-item">
-            <span className="tech-svc-card__check">✓</span>
-            <span>{feat.label}</span>
-          </li>
-        ))}
+        {plan.features
+          .filter((f) => f.included)
+          .map((feat, i) => (
+            <li key={i} className="tech-svc-card__feature-item">
+              <span className="tech-svc-card__check" aria-hidden>
+                <Check size={14} strokeWidth={3} />
+              </span>
+              <span>{feat.label}</span>
+            </li>
+          ))}
       </ul>
-
-      <div className="tech-svc-card__divider" aria-hidden="true" />
 
       <Link
         to={plan.category === 'custom' ? '/work-with-us' : plan.ctaHref || '/contact'}
         id={`home-svc-cta-${plan._id}`}
         className="tech-svc-card__cta"
       >
-        <span>{plan.ctaLabel || (index === 0 ? 'DÉMARRER MON PROJET' : index === 1 ? 'DISCUTER DE MON PROJET' : 'OBTENIR UN DEVIS')}</span>
-        <span className="tech-svc-card__cta-arrow">→</span>
+        <span>{plan.ctaLabel || t('home.services.ctaFallback')}</span>
+        <ArrowRight size={16} aria-hidden className="tech-svc-card__cta-arrow" />
       </Link>
     </article>
   );
 }
 
 export function HomePricingSection({ showHeader = true }: { showHeader?: boolean }) {
+  const { t } = useTranslation();
   const content = useHomePageContent();
-  const { data: apiPlans, isLoading } = usePublicPricingPlans();
+  const { data: apiPlans } = usePublicPricingPlans();
 
-  const plans = (apiPlans && apiPlans.length > 0) ? apiPlans : DEFAULT_PLANS;
+  const plans = apiPlans && apiPlans.length > 0 ? apiPlans : DEFAULT_PLANS;
   const servicesBgVideo = content.servicesBackgroundVideo || (isVideoUrl(content.servicesBackgroundImage) ? content.servicesBackgroundImage : '');
   const servicesBgImage = isVideoUrl(content.servicesBackgroundImage) ? '' : content.servicesBackgroundImage;
 
   return (
     <section
-      className={`tech-services${showHeader ? '' : ' tech-services--embedded'}${(servicesBgVideo || servicesBgImage) ? ' tech-services--has-custom-bg' : ''}`}
+      className={`tech-services${showHeader ? '' : ' tech-services--embedded'}${servicesBgVideo || servicesBgImage ? ' tech-services--has-custom-bg' : ''}`}
       style={servicesBgImage && !servicesBgVideo ? { backgroundImage: `url("${servicesBgImage}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
-      aria-label="Nos Services"
+      id="offres"
+      aria-label={t('home.services.label')}
     >
       {servicesBgVideo ? (
         <div className="tech-section__bg-video-wrap" aria-hidden="true">
-          <video
-            className="tech-section__bg-video"
-            src={servicesBgVideo}
-            poster={servicesBgImage || undefined}
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
+          <video className="tech-section__bg-video" src={servicesBgVideo} poster={servicesBgImage || undefined} autoPlay loop muted playsInline preload="metadata" />
           <div className="tech-section__bg-video-overlay" />
         </div>
       ) : null}
-      <div className="tech-services__container">
+      <div className="wrap tech-services__container">
         {showHeader ? (
           <header className="tech-services__header">
-            <div className="tech-section-tag-wrapper">
-              <span className="tech-section-tag">(A) — NOS SOLUTIONS & SERVICES</span>
-              <div className="tech-section-tag-line" aria-hidden="true" />
-            </div>
-            <h2 className="tech-section-title">Des solutions d’ingénierie calibrées pour chaque ambition</h2>
-            <p className="tech-section-sub">
-              De l’expérience digitale immersive aux plateformes décentralisées et architectures cloud, nous couvrons l’intégralité de votre cycle technologique.
-            </p>
+            <span className="tech-section-eyebrow">{t('landing.offers.eyebrow')}</span>
+            <h2 className="tech-section-title">{t('home.services.headline')}</h2>
+            <p className="tech-section-sub">{t('home.services.sub')}</p>
           </header>
         ) : null}
 
         <div className="tech-services__grid">
-          {plans.filter((p) => p.visible !== false).map((plan, index) => (
-            <ServiceCard key={plan._id || index} plan={plan} index={index} />
-          ))}
+          {plans
+            .filter((p) => p.visible !== false)
+            .map((plan, index) => (
+              <ServiceCard key={plan._id || index} plan={plan} index={index} />
+            ))}
         </div>
 
-        {/* Bottom banner for custom complex projects */}
         <div className="tech-services__banner">
           <div className="tech-services__banner-text">
-            <h4 className="tech-services__banner-title">Vous avez un projet d’envergure ou hautement spécifique ?</h4>
-            <p className="tech-services__banner-desc">
-              Systèmes critiques, modèles IA propriétaires, architectures d’entreprise : nos architectes conçoivent votre solution sur mesure.
-            </p>
+            <h3 className="tech-services__banner-title">{t('home.services.bannerTitle')}</h3>
+            <p className="tech-services__banner-desc">{t('home.services.bannerSub')}</p>
           </div>
           <Link to="/work-with-us" id="home-svc-custom-cta" className="tech-services__banner-btn">
-            OBTENIR UN DEVIS PERSONNALISÉ →
+            {t('home.services.bannerCta')} <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
       </div>

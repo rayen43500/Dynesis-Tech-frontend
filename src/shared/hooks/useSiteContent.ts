@@ -5,7 +5,7 @@ import { useI18n } from '../../app/providers/I18nProvider';
 import { usePlatformSettings } from '../../app/providers/PlatformSettingsProvider';
 import { pickLocalized } from '../platform/platformSettingsUtils';
 import type { ScrollTabContent, TestimonialItem } from '../types/platformSettings';
-import { DEFAULT_LOGO_PUBLIC_ID, getCloudinaryImageUrl } from '../utils/cloudinary';
+import { BRAND_LOGO } from '../brand/logo';
 
 export function useBrandingContent() {
   const { settings } = usePlatformSettings();
@@ -16,7 +16,8 @@ export function useBrandingContent() {
     () => ({
       siteName: pickLocalized(settings?.branding?.siteName, language, t('nav.brand')),
       tagline: pickLocalized(settings?.branding?.tagline, language, t('topBar.tagline')),
-      logoUrl: settings?.branding?.logoUrl || getCloudinaryImageUrl(DEFAULT_LOGO_PUBLIC_ID) || '/images/image.png',
+      // The logo is the local file in /public/images/logo, never a Cloudinary or CMS upload.
+      logoUrl: BRAND_LOGO.src,
       logoMark: settings?.branding?.logoMark || 'D',
       authBackgroundImage: settings?.branding?.authBackgroundImage || settings?.homeContent?.hero?.authBackgroundImage || '',
       authBackgroundVideo: settings?.branding?.authBackgroundVideo || settings?.homeContent?.hero?.authBackgroundVideo || ''
@@ -61,12 +62,6 @@ export function useHomePageContent() {
     const intro = settings?.homeContent?.intro;
     const tabs = settings?.homeContent?.scrollTabs;
 
-    const fallbackTestimonials = [1, 2, 3, 4].map((n) => ({
-      quote: t(`home.testimonials.${n}.quote`),
-      name: t(`home.testimonials.${n}.name`),
-      role: t(`home.testimonials.${n}.role`)
-    }));
-
     const cmsTestimonials = (tm?.items || []).map((item: TestimonialItem) => ({
       quote: pickLocalized(item.quote, language, ''),
       name: pickLocalized(item.name, language, ''),
@@ -85,7 +80,7 @@ export function useHomePageContent() {
       button1: pickLocalized(h?.ctaPrimary, language, t('home.cta.primary')),
       button1Href: h?.ctaPrimaryHref || '/contact',
       button2: pickLocalized(h?.ctaSecondary, language, t('home.cta.secondary')),
-      button2Href: h?.ctaSecondaryHref || '/work-with-us',
+      button2Href: h?.ctaSecondaryHref || '/contact',
       reviewCountText: pickLocalized(r?.reviewCount, language, t('home.ratings.reviewCount')),
       ratingScore: r?.score || '4.7',
       testimonialsHeading: pickLocalized(tm?.heading, language, t('home.testimonials.title')),
@@ -107,7 +102,7 @@ export function useHomePageContent() {
       heroVideoPoster: h?.heroVideoPoster || '',
       showcaseImages: showcaseImages.filter(Boolean).slice(0, 6),
       techStack: h?.techStack?.length ? h.techStack : ['HuggingFace', 'PyTorch', 'LangChain', 'OpenAI', 'AWS', 'FastAPI'],
-      testimonials: cmsTestimonials.some((x: { quote: string }) => x.quote) ? cmsTestimonials : fallbackTestimonials,
+      testimonials: cmsTestimonials,
       intro: {
         line1: pickLocalized(intro?.line1, language, t('home.intro.line1')),
         line2: pickLocalized(intro?.line2, language, t('home.intro.line2'))

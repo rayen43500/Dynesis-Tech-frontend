@@ -60,7 +60,7 @@ const DEFAULT_FEATURED_POSTS: BlogPostItem[] = [
     title: 'Intégrer les Agents IA et LLM dans vos Processus Métiers',
     badgeType: 'INTELLIGENCE ARTIFICIELLE',
     readTime: '3 MIN READ',
-    coverImageUrl: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=400&q=80',
+    coverImageUrl: '/images/dynesis-ai-poster.jpg',
     publishedAt: '2026-09-05'
   },
   {
@@ -129,6 +129,7 @@ interface FeaturedNewsBlogProps {
   recentlyPublishedLabel?: string;
   recentlyPublishedHref?: string;
   showSectionHeader?: boolean;
+  eyebrow?: string;
   className?: string;
 }
 
@@ -137,6 +138,7 @@ export function FeaturedNewsBlog({
   recentlyPublishedLabel,
   recentlyPublishedHref = '/blog',
   showSectionHeader = true,
+  eyebrow = 'Blog',
   className = ''
 }: FeaturedNewsBlogProps) {
   const { i18n } = useTranslation();
@@ -211,7 +213,7 @@ export function FeaturedNewsBlog({
           <header className="featured-news-header">
             <div className="featured-news-header__tag-row">
               <div className="tech-section-tag-wrapper">
-                <span className="tech-section-tag">(H) — ACTUALITÉS & ANALYSES TECHNOLOGIQUES</span>
+                <span className="tech-section-tag">{eyebrow}</span>
                 <div className="tech-section-tag-line" aria-hidden="true" />
               </div>
             </div>

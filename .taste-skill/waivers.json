@@ -1,0 +1,6 @@
+[
+  { "check": "street-number", "target": "public-footer__col:nth-of-type(4)", "reason": "The client's real office address, already published in their footer content; not an invented door." },
+  { "check": "postcode", "target": "public-footer__col:nth-of-type(4)", "reason": "The client's real postcode (75008 Paris), part of their published business address." },
+  { "check": "phone-number", "target": "public-footer__col:nth-of-type(4)", "reason": "The client's real business phone, already published on their site; not a stand-in number." },
+  { "check": "copy-fact", "target": "h1#dt-hero-title", "reason": "The first screen shows four figures (24 h, 90+, 100 %, 3 mois) in the hero's band; the dealt counter-rolls moment splits their digits into strips, so the text reads as a jumble to the checker." }
+]

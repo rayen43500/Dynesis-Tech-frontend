@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Cookie, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import './cookie-consent.css';
 
 const CONSENT_KEY = 'dynesis_cookie_consent';
@@ -41,9 +41,6 @@ export function CookieConsent() {
     >
       <div className="cookie-consent__inner">
         <div className="cookie-consent__header">
-          <div className="cookie-consent__icon-wrap" aria-hidden>
-            <Cookie size={22} className="cookie-consent__icon" />
-          </div>
           <div className="cookie-consent__text">
             <div className="cookie-consent__title-row">
               <h3 className="cookie-consent__title">{t('rgpd.consent.title')}</h3>

@@ -34,7 +34,7 @@ const DEFAULT_PROJECTS: ProjectItem[] = [
     category: 'Intelligence Artificielle',
     overview: 'Système d\'analyse sémantique et génération augmentée connectant +100k documents d\'entreprise à des LLMs sécurisés.',
     technologies: ['Python', 'FastAPI', 'PyTorch', 'Vector DB', 'Docker'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=800&q=80',
+    coverImageUrl: '/images/dynesis-ai-poster.jpg',
     clientName: 'Groupe Industriel'
   },
   {

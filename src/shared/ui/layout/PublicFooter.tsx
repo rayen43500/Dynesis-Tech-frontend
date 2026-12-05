@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
-import { useBrandingContent, useFooterContactContent } from '../../hooks/useSiteContent';
+import { useFooterContactContent } from '../../hooks/useSiteContent';
+import { BRAND_LOGO } from '../../brand/logo';
 import { http } from '../../api/httpClient';
 import './public-footer.css';
 
 export function PublicFooter() {
   const { t } = useTranslation();
-  const branding = useBrandingContent();
   const footer = useFooterContactContent();
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -59,6 +59,7 @@ export function PublicFooter() {
     t('footer.services.secureSolutions')
   ];
 
+  // Only the profiles that exist: a link to "#" goes nowhere.
   const socialLinks = [
     {
       label: t('footer.social.x'),
@@ -90,7 +91,7 @@ export function PublicFooter() {
         </svg>
       )
     }
-  ];
+  ].filter(({ href }) => Boolean(href) && href !== '#');
 
   return (
     <footer className="public-footer">
@@ -140,9 +141,14 @@ export function PublicFooter() {
             <div className="public-footer__col-body">
               <p className="public-footer__newsletter-desc">{t('footer.newsletter.description')}</p>
               <form onSubmit={handleNewsletterSubmit} className="public-footer__newsletter-form">
+                <label htmlFor="footer-newsletter-email" className="public-footer__newsletter-label">
+                  {t('footer.newsletter.label')}
+                </label>
                 <div className="public-footer__newsletter-input-wrap">
                   <input
+                    id="footer-newsletter-email"
                     type="email"
+                    autoComplete="email"
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder={t('footer.newsletter.placeholder')}
@@ -183,18 +189,18 @@ export function PublicFooter() {
         </div>
 
 
-        <hr className="public-footer__divider" />
 
         <div className="public-footer__bar">
           <Link to="/" className="public-footer__bar-brand" aria-label={t('footer.brand.homeAria')}>
-            {branding.logoUrl ? (
-              <img src={branding.logoUrl} alt={branding.siteName || ''} className="public-footer__bar-brand-logo" />
-            ) : (
-              <>
-                <span className="public-footer__bar-brand-mark">{branding.logoMark}</span>
-                <span className="public-footer__bar-brand-text">{branding.siteName}</span>
-              </>
-            )}
+            <img
+              src={BRAND_LOGO.src}
+              alt={BRAND_LOGO.alt}
+              className="public-footer__bar-brand-logo"
+              width={BRAND_LOGO.width}
+              height={BRAND_LOGO.height}
+              loading="lazy"
+              decoding="async"
+            />
           </Link>
 
           <p className="public-footer__copyright">{footer.copyright}</p>
@@ -205,13 +211,22 @@ export function PublicFooter() {
             </Link>
           </div>
 
-          <div className="public-footer__social">
-            {socialLinks.map(({ label, href, ariaLabel, icon }) => (
-              <a key={label} href={href} className="public-footer__social-link" aria-label={ariaLabel}>
-                {icon}
-              </a>
-            ))}
-          </div>
+          {socialLinks.length ? (
+            <div className="public-footer__social">
+              {socialLinks.map(({ label, href, ariaLabel, icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="public-footer__social-link"
+                  aria-label={ariaLabel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </footer>

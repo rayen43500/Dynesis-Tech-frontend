@@ -100,12 +100,6 @@
   text-decoration: underline;
 }
 
-.public-footer__divider {
-  margin: 2.5rem 0 0;
-  border: none;
-  border-top: 1px solid hsl(var(--color-border));
-}
-
 .public-footer__bar {
   display: flex;
   align-items: center;
@@ -124,42 +118,10 @@
   min-width: 0;
 }
 
-.public-footer__bar-brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: hsl(var(--color-surface-2));
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: 14px;
-  color: hsl(var(--color-text));
-  transition: color 0.2s ease;
-}
-
 .public-footer__bar-brand-logo {
-  height: 48px;
-  width: auto;
-  max-height: 52px;
-  max-width: 240px;
-  border-radius: 8px;
-  object-fit: contain;
   display: block;
-}
-
-.public-footer__bar-brand-text {
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: 15px;
-  color: hsl(var(--color-text));
-  transition: color 0.2s ease;
-}
-
-.public-footer__bar-brand:hover .public-footer__bar-brand-mark,
-.public-footer__bar-brand:hover .public-footer__bar-brand-text {
-  color: hsl(var(--color-accent));
+  width: auto;
+  height: 40px;
 }
 
 .public-footer__copyright {
@@ -342,3 +304,116 @@
   }
 }
 
+
+/* ── 2026 refresh: aligned with the Dynesis home design ── */
+.public-footer {
+  margin-top: clamp(64px, 8vw, 120px);
+  border-top: 1px solid #e5eaf1;
+  background:
+    radial-gradient(40% 60% at 100% 0%, rgba(0, 200, 230, 0.07), transparent 70%),
+    #f5f8fc;
+  color: #0b1220;
+}
+.public-footer__inner {
+  /* the page's content width: columns start and end on the sections' lines */
+  width: min(100% - 48px, 1200px);
+  max-width: none;
+  padding: clamp(3.5rem, 6vw, 5rem) 0 1.75rem;
+}
+@media (max-width: 680px) {
+  .public-footer__inner {
+    width: min(100% - 36px, 1200px);
+  }
+}
+.public-footer__col-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #0b1220;
+}
+.public-footer__about,
+.public-footer__item,
+.public-footer__item--link,
+.public-footer__newsletter-desc {
+  color: #55657a;
+}
+.public-footer__link {
+  color: #3b4a5e;
+  width: fit-content;
+}
+.public-footer__link:hover,
+.public-footer__item--link:hover,
+.public-footer__bar-policy:hover {
+  color: #0068d6;
+}
+.public-footer__newsletter-label {
+  display: block;
+  margin: 0 0 8px;
+  font: 600 13px/1.3 'Inter', sans-serif;
+  color: #0b1220;
+}
+/* on a phone every link is a 44px target */
+@media (max-width: 768px) {
+  .public-footer__link,
+  .public-footer__item--link,
+  .public-footer__bar-policy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .public-footer__col-body {
+    gap: 0;
+  }
+}
+.public-footer__newsletter-input {
+  height: 46px;
+  padding-right: 3rem;
+  border-radius: 999px;
+  border-color: #dbe3ee;
+  background: #fff;
+  padding-left: 1.1rem;
+}
+.public-footer__newsletter-input:focus {
+  border-color: #0080ff;
+  box-shadow: 0 0 0 3px rgba(0, 128, 255, 0.16);
+}
+.public-footer__newsletter-btn {
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0080ff;
+}
+.public-footer__bar {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 0;
+  background: transparent;
+  gap: 1rem;
+}
+.public-footer__social {
+  gap: 0.6rem;
+}
+.public-footer__social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #dbe3ee;
+  background: #fff;
+  color: #3b4a5e;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.public-footer__social-link svg {
+  width: 17px;
+  height: 17px;
+}
+.public-footer__social-link:hover {
+  opacity: 1;
+  color: #fff;
+  background: #0068d6;
+  border-color: #0068d6;
+}
+.public-footer a:focus-visible,
+.public-footer button:focus-visible {
+  outline: 2px solid #0080ff;
+  outline-offset: 3px;
+}
