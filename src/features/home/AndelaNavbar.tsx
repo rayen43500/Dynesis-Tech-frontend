@@ -110,10 +110,13 @@ export function AndelaNavbar({ variant = 'default' }: AndelaNavbarProps) {
         <nav className="andela-nav__bar" aria-label={t('nav.primaryAria')}>
           <Link to={logoTo} className="andela-nav__logo" aria-label={t('footer.brand.homeAria')}>
             <picture>
-              {/* Below 1024px the logo drops its "SOFTWARE ENGINEERING" line, too small to read there. */}
-              <source media="(max-width: 1023.98px)" srcSet={BRAND_LOGO.srcCompact} type="image/webp" />
+              {/* Below 1024px the logo drops its "SOFTWARE ENGINEERING" line, too small to read there.
+                  The contact variant sits on a dark hero: it takes the white logo, which has no compact cut. */}
+              {!isContactNav && (
+                <source media="(max-width: 1023.98px)" srcSet={BRAND_LOGO.srcCompact} type="image/webp" />
+              )}
               <img
-                src={BRAND_LOGO.src}
+                src={isContactNav ? BRAND_LOGO.srcOnDark : BRAND_LOGO.src}
                 alt={BRAND_LOGO.alt}
                 className="andela-nav__logo-img"
                 width={BRAND_LOGO.width}

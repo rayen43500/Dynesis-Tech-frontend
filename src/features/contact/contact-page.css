@@ -39,6 +39,37 @@
   display: none;
 }
 
+/* OpenStreetMap tiles are light: invert them into a dark map, hues kept (water stays blue),
+   colours muted. Only the tile pane: the Paris marker keeps its own colours. */
+.contact-hero__map-leaflet .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.8) contrast(1.05);
+}
+
+/* "© OpenStreetMap", required by OSM's tile policy. Sits above the part of the hero the
+   contact panel overlaps (see .contact-panel-outer margins). */
+.contact-hero__map-credit {
+  position: absolute;
+  right: 16px;
+  bottom: 112px;
+  z-index: 2;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.75);
+  font: 400 11px/1.4 'Inter', sans-serif;
+}
+
+.contact-hero__map-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact-hero__map-credit a:hover {
+  color: #ffffff;
+}
+
 .contact-hero__paris-marker-wrap {
   background: transparent !important;
   border: none !important;
@@ -68,15 +99,20 @@
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
+/* Darkest behind the title (left) and under the nav (top), so the map's place names do not
+   compete with the text; the map stays visible around the Paris marker and to the right. */
 .contact-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(8, 50, 25, 0.28) 0%,
-    rgba(10, 60, 30, 0.22) 60%,
-    rgba(0, 0, 0, 0.08) 100%
-  );
+  background:
+    linear-gradient(180deg, rgba(6, 20, 12, 0.6) 0%, rgba(6, 20, 12, 0) 24%),
+    linear-gradient(
+      90deg,
+      rgba(6, 20, 12, 0.88) 0%,
+      rgba(6, 20, 12, 0.68) 44%,
+      rgba(6, 20, 12, 0.22) 68%,
+      rgba(6, 20, 12, 0.1) 100%
+    );
   pointer-events: none;
   z-index: 1;
 }
@@ -92,9 +128,7 @@
   display: none;
 }
 
-.contact-hero-unified .andela-nav__link,
-.contact-hero-unified .andela-nav__lang-btn,
-.contact-hero-unified .andela-nav__lang-divider {
+.contact-hero-unified .andela-nav__link {
   color: #ffffff;
 }
 
@@ -110,13 +144,26 @@
   color: #ffffff;
 }
 
-.contact-hero-unified .andela-nav__lang-btn:hover,
-.contact-hero-unified .andela-nav__lang-btn--active {
-  color: #ffffff;
+/* Language switcher on the dark hero: translucent track, muted white labels, white chip for the
+   language in use. Scoped to the top bar: the mobile menu panel is white and keeps the default look. */
+.contact-hero-unified .andela-nav__bar .andela-nav__lang {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
-.contact-hero-unified .andela-nav__lang-btn--active {
+.contact-hero-unified .andela-nav__bar .andela-nav__lang-btn {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.contact-hero-unified .andela-nav__bar .andela-nav__lang-btn:hover {
+  color: #ffffff;
   background: rgba(255, 255, 255, 0.16);
+}
+
+.contact-hero-unified .andela-nav__bar .andela-nav__lang-btn--active,
+.contact-hero-unified .andela-nav__bar .andela-nav__lang-btn--active:hover {
+  background: #ffffff;
+  color: var(--dt-navy);
 }
 
 .contact-hero-unified .andela-nav__btn--ghost {
@@ -133,6 +180,7 @@
 .contact-hero-unified .andela-nav__burger {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
 }
 
 .contact-hero-unified .andela-nav__burger-lines::before,
@@ -415,6 +463,15 @@
     max-width: none;
   }
 
+  .contact-hero__map-credit {
+    bottom: 52px;
+  }
+
+  /* The title spans the full width here: veil the whole map evenly. */
+  .contact-hero__overlay {
+    background: linear-gradient(180deg, rgba(6, 20, 12, 0.82) 0%, rgba(6, 20, 12, 0.5) 100%);
+  }
+
   .contact-panel {
     grid-template-columns: 1fr;
     border-radius: var(--dt-radius);
@@ -454,6 +511,11 @@
 
   .contact-panel-outer {
     margin: -24px 10px 0;
+  }
+
+  .contact-hero__map-credit {
+    right: 10px;
+    bottom: 34px;
   }
 
   .contact-form-col {

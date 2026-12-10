@@ -8,7 +8,7 @@ import { endpoints } from '../../shared/api/endpoints';
 import { useClientMessages } from '../client/clientMessagesHooks';
 import { useClientQuotes } from '../client/clientQuotesHooks';
 import { AndelaNavbar } from '../home/AndelaNavbar';
-import { ContactHeroMap } from './ContactHeroMap';
+import { ContactHeroMap, ContactHeroMapCredit } from './ContactHeroMap';
 import '../home/andela-home.css';
 import '../client/client-messages.css';
 import './contact-page.css';
@@ -244,6 +244,7 @@ export function ContactPage() {
           <ContactHeroMap />
         </div>
         <div className="contact-hero__overlay" aria-hidden />
+        <ContactHeroMapCredit />
         <AndelaNavbar variant="contact" />
         <div className="contact-hero__content">
           <h1 className="contact-hero__title">{t('contact.hero.title')}</h1>

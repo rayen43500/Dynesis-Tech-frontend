@@ -40,8 +40,10 @@ export function ContactHeroMap() {
         touchZoom: false,
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
+      // OpenStreetMap tiles need no API key (CARTO now serves "API KEY REQUIRED" tiles to unlisted
+      // domains). They are drawn in light colours: contact-page.css darkens the tile pane to match the
+      // hero. OSM's tile policy requires the credit shown by <ContactHeroMapCredit />.
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
       }).addTo(map);
 
@@ -68,4 +70,16 @@ export function ContactHeroMap() {
   }, []);
 
   return <div ref={mapContainerRef} className="contact-hero__map-leaflet" aria-hidden="true" />;
+}
+
+/** Map data credit required by OpenStreetMap. Rendered outside the aria-hidden map so the link stays usable. */
+export function ContactHeroMapCredit() {
+  return (
+    <p className="contact-hero__map-credit">
+      ©{' '}
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+        OpenStreetMap
+      </a>
+    </p>
+  );
 }

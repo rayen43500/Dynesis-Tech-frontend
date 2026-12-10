@@ -56,6 +56,7 @@
 .privacy-hero .andela-nav__burger {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
 }
 
 .privacy-hero .andela-nav__burger-lines::before,
