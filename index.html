@@ -3,32 +3,115 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dynesis Tech — Agence de développement web, mobile, cloud & IA</title>
-    <meta
-      name="description"
-      content="Dynesis Tech conçoit et développe des sites, applications web et mobiles, plateformes SaaS et solutions IA sur mesure. Devis gratuit sous 24 h."
-    />
+    <!-- Per-page tags: replaced for each page by scripts/prerender.mjs, kept in step by <SeoManager /> in the browser. -->
+    <!--seo:start-->
+    <title>Dynesis Tech — Agence web, mobile, SaaS & IA sur mesure</title>
+    <meta name="description" content="Sites, applications mobiles, SaaS et solutions IA sur mesure, conçus par des ingénieurs seniors. Devis gratuit sous 24 h, sans engagement." data-seo />
+    <meta property="og:title" content="Dynesis Tech — Agence web, mobile, SaaS & IA sur mesure" data-seo />
+    <meta property="og:description" content="Sites, applications mobiles, SaaS et solutions IA sur mesure, conçus par des ingénieurs seniors. Devis gratuit sous 24 h, sans engagement." data-seo />
+    <meta property="og:locale" content="fr_FR" data-seo />
+    <meta name="twitter:title" content="Dynesis Tech — Agence web, mobile, SaaS & IA sur mesure" data-seo />
+    <meta name="twitter:description" content="Sites, applications mobiles, SaaS et solutions IA sur mesure, conçus par des ingénieurs seniors. Devis gratuit sous 24 h, sans engagement." data-seo />
+    <!--seo:end-->
     <meta name="theme-color" content="#0a1628" />
-    <meta name="page-type" content="software" />
-    <meta name="site-kind" content="software" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dynesis Tech" />
-    <meta property="og:title" content="Dynesis Tech — Agence de développement web, mobile, cloud & IA" />
-    <meta
-      property="og:description"
-      content="Sites, applications, SaaS et IA sur mesure, conçus par une équipe senior. Devis gratuit sous 24 h."
-    />
-    <meta property="og:image" content="/images/dynesistech.png" />
+    <meta property="og:image" content="https://dynesistech.com/images/dynesistech.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Dynesis Tech — agence de développement web, mobile, SaaS et IA" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://dynesistech.com/images/dynesistech.png" />
+    <meta name="twitter:image:alt" content="Dynesis Tech — agence de développement web, mobile, SaaS et IA" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="image" type="image/webp" href="/images/logo/dynesis-tech-logo.webp" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="preload" as="image" type="image/webp" href="/images/logo/dynesis-tech-logo.webp" media="(min-width: 1024px)" />
+    <link rel="preload" as="image" type="image/webp" href="/images/logo/dynesis-tech-logo-compact.webp" media="(max-width: 1023.98px)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@600;700&family=Lora:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://dynesistech.com/#organization",
+            "name": "Dynesis Tech",
+            "url": "https://dynesistech.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://dynesistech.com/images/logo/dynesis-tech-logo.webp",
+              "width": 1011,
+              "height": 180
+            },
+            "image": "https://dynesistech.com/images/dynesistech.png",
+            "email": "contact@dynesis.tech",
+            "telephone": "+33 9 72 10 39 06",
+            "sameAs": ["https://www.linkedin.com/in/dynesis-tech-7814ab442"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "contact@dynesis.tech",
+              "telephone": "+33 9 72 10 39 06",
+              "url": "https://dynesistech.com/contact",
+              "availableLanguage": ["French", "English"]
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://dynesistech.com/#service",
+            "name": "Dynesis Tech",
+            "description": "Agence de développement logiciel : sites et applications web, applications mobiles, plateformes SaaS, intelligence artificielle et cloud, sur mesure.",
+            "url": "https://dynesistech.com/",
+            "logo": "https://dynesistech.com/images/logo/dynesis-tech-logo.webp",
+            "image": "https://dynesistech.com/images/dynesistech.png",
+            "email": "contact@dynesis.tech",
+            "telephone": "+33 9 72 10 39 06",
+            "parentOrganization": { "@id": "https://dynesistech.com/#organization" },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Paris",
+              "addressCountry": "FR"
+            },
+            "areaServed": [
+              { "@type": "Country", "name": "France" },
+              { "@type": "Place", "name": "Europe" }
+            ],
+            "availableLanguage": ["fr", "en"],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Services Dynesis Tech",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Développement de sites et applications web", "serviceType": "Web development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Développement d’applications mobiles", "serviceType": "Mobile app development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Plateformes SaaS sur mesure", "serviceType": "SaaS development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Intelligence artificielle et automatisation", "serviceType": "AI development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud et DevOps", "serviceType": "Cloud services" } }
+              ]
+            },
+            "potentialAction": {
+              "@type": "CommunicateAction",
+              "name": "Demander un devis",
+              "target": "https://dynesistech.com/work-with-us"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://dynesistech.com/#website",
+            "url": "https://dynesistech.com/",
+            "name": "Dynesis Tech",
+            "inLanguage": ["fr", "en"],
+            "publisher": { "@id": "https://dynesistech.com/#organization" }
+          }
+        ]
+      }
+    </script>
     <!-- Hero entrance: the headline waits for it, with a 700 ms safety mark (taste-skill motion.md). -->
     <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   </head>

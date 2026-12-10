@@ -1,0 +1,18 @@
+# Dynesis Tech — https://dynesistech.com
+User-agent: *
+Allow: /
+
+# Account, sign-in and dashboard areas (not public content)
+Disallow: /dashboard/
+Disallow: /admin/
+Disallow: /client/
+Disallow: /login
+Disallow: /register
+Disallow: /activate/
+Disallow: /en/dashboard/
+Disallow: /en/login
+Disallow: /en/register
+Disallow: /en/activate/
+Disallow: /app.html
+
+Sitemap: https://dynesistech.com/sitemap.xml

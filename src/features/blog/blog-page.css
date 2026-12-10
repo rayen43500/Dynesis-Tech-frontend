@@ -143,7 +143,7 @@
 .blog-archive-card {
   background: #ffffff;
   border: 1px solid #eef2f6;
-  border-radius: 6px;
+  border-radius: var(--dt-radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;

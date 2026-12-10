@@ -1,4 +1,52 @@
+/* ─────────────────────────────────────────────────────────────
+   Dynesis Tech — design tokens (single source for the whole app)
+   Palette: brand blue #0080ff · cyan #00c8e6 · navy #0a1628
+   Use the variables, never the raw values: var(--dt-blue), rgb(var(--dt-blue-rgb) / 0.2),
+   var(--dt-radius), var(--space-4)…
+   ───────────────────────────────────────────────────────────── */
 :root {
+  /* Brand colours */
+  --dt-blue: #0080ff;
+  --dt-blue-rgb: 0 128 255; /* for tints: rgb(var(--dt-blue-rgb) / 0.12) */
+  /* the brand blue one step deeper, for small text and button fills (5.3:1 on white) */
+  --dt-blue-ink: #0068d6;
+  --dt-blue-ink-hover: #0058b8;
+  --dt-blue-600: #006ee0;
+  --dt-blue-700: #0059b8;
+  --dt-cyan: #00c8e6;
+  --dt-navy: #0a1628;
+  --dt-navy-2: #0f1f38;
+
+  /* Text and surfaces */
+  --dt-ink: #0b1220;
+  --dt-body: #3b4a5e;
+  --dt-muted: #5b6b82;
+  --dt-line: #e5eaf1;
+  --dt-soft: #f5f8fc;
+
+  /* Shape: one corner radius for buttons, cards, inputs and panels (pills and circles excepted) */
+  --dt-radius: 12px;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Focus ring, the same on every interactive element */
+  --dt-focus-ring: 2px solid var(--dt-blue-ink);
+
+  /* Layout and type */
+  --dt-nav-h: 72px;
+  --dt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dt-font-display: 'Sora', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --dt-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
   /* Core surfaces */
   --color-bg: 0 0% 100%;
   --color-surface: 210 100% 98%;
@@ -18,10 +66,10 @@
   --color-warning: 43 96% 52%;
   --color-danger: 0 78% 46%;
 
-  /* Radii */
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
+  /* Radii (Tailwind rounded-sm / md / lg): all the single brand radius */
+  --radius-sm: var(--dt-radius);
+  --radius-md: var(--dt-radius);
+  --radius-lg: var(--dt-radius);
 
   /* Shadows (kept subtle; production premium) */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
@@ -49,4 +97,3 @@
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 22px 70px rgba(0, 0, 0, 0.45);
 }
-

@@ -24,6 +24,8 @@ export type PricingPlan = {
   order: number;
   createdAt?: string;
   updatedAt?: string;
+  /** Indicative starting price shown under "Sur devis" (e.g. '8 000 €'). Optional: falls back to a placeholder. */
+  startingFrom?: string;
 };
 
 export function usePublicPricingPlans() {

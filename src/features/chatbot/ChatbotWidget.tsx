@@ -86,7 +86,7 @@ export function ChatbotWidget() {
           onClick={() => setIsOpen(true)}
           aria-label={t('chatbot.triggerAria')}
         >
-          <div className="chatbot-trigger__badge">
+          <div className="chatbot-trigger__badge" aria-hidden="true">
             <Bot size={16} />
           </div>
           <span>{t('chatbot.trigger')}</span>
@@ -113,7 +113,7 @@ export function ChatbotWidget() {
               onClick={() => setIsOpen(false)}
               aria-label={t('chatbot.closeAria')}
             >
-              <X size={16} />
+              <X size={16} aria-hidden />
             </button>
           </header>
 
@@ -138,11 +138,12 @@ export function ChatbotWidget() {
               type="text"
               className="chatbot-input"
               placeholder={t('chatbot.placeholder')}
+              aria-label={t('chatbot.placeholder')}
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
             <button type="submit" className="chatbot-send-btn" disabled={!input.trim() || loading} aria-label={t('chatbot.sendAria')}>
-              <Send size={16} />
+              <Send size={16} aria-hidden />
             </button>
           </form>
         </div>

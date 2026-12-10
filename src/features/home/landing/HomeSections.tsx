@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 
 import { SERVICE_ITEMS } from './serviceItems';
+import { HERO_PROOFS, HERO_SHOWCASE } from './proofs';
+import { TECH_LOGOS } from './techLogos';
 import { useMoment } from './useMoment';
 import { BRAND_LOGO } from '../../../shared/brand/logo';
 
@@ -53,7 +55,7 @@ export function SectionHeader({
   );
 }
 
-/* ── Hero visual: laptop with a live Dynesis dashboard (pure HTML/CSS/SVG) ── */
+/* ── Hero visual: a real client screenshot when there is one, else an illustrative dashboard ── */
 const DASH_NAV = [
   { key: 'dashboard', Icon: LayoutDashboard },
   { key: 'projects', Icon: FolderKanban },
@@ -62,10 +64,50 @@ const DASH_NAV = [
   { key: 'reports', Icon: BarChart3 },
   { key: 'settings', Icon: Settings }
 ];
+const DASH_KPIS = [
+  { key: 'active', Icon: FolderKanban },
+  { key: 'releases', Icon: Rocket },
+  { key: 'uptime', Icon: Activity }
+];
 const CHART = [22, 34, 30, 46, 41, 58, 55, 70, 66, 84];
 
+function LaptopFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="dt-laptop">
+      <div className="dt-laptop__screen">
+        <span className="dt-laptop__cam" aria-hidden="true" />
+        {children}
+      </div>
+      <div className="dt-laptop__base" aria-hidden="true">
+        <span className="dt-laptop__notch" />
+      </div>
+    </div>
+  );
+}
+
 export function HeroVisual() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  // A real capture of a client project (see HERO_SHOWCASE in ./proofs.ts) is content: it keeps its alt text.
+  if (HERO_SHOWCASE.src) {
+    const lang = i18n.language === 'en' ? 'en' : 'fr';
+    return (
+      <figure className="dt-hero-visual dt-hero-visual--shot">
+        <div className="dt-hero-visual__halo" aria-hidden="true" />
+        <LaptopFrame>
+          <img
+            className="dt-laptop__shot"
+            src={HERO_SHOWCASE.src}
+            alt={HERO_SHOWCASE.alt[lang]}
+            width={HERO_SHOWCASE.width}
+            height={HERO_SHOWCASE.height}
+            decoding="async"
+          />
+        </LaptopFrame>
+      </figure>
+    );
+  }
+
   const months = t('landing.dash.months').split(',');
   const w = 300;
   const h = 110;
@@ -74,117 +116,90 @@ export function HeroVisual() {
   const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   const area = `${line} L${w},${h} L0,${h} Z`;
 
+  // Illustration only (not real data): hidden from assistive technologies, and it shows no figures.
   return (
-    <div className="dt-hero-visual" aria-hidden="true">
+    <div className="dt-hero-visual" aria-hidden="true" role="presentation">
       <div className="dt-hero-visual__halo" />
-      <div className="dt-laptop">
-        <div className="dt-laptop__screen">
-          <span className="dt-laptop__cam" />
-          <div className="dt-dash">
-            <aside className="dt-dash__side">
-              <div className="dt-dash__brand">
-                <img className="dt-dash__logo" src={BRAND_LOGO.markOnDark} alt="" width={216} height={160} />
+      <LaptopFrame>
+        <div className="dt-dash">
+          <aside className="dt-dash__side">
+            <div className="dt-dash__brand">
+              <img className="dt-dash__logo" src={BRAND_LOGO.markOnDark} alt="" width={216} height={160} />
+              <span>
+                DYNESIS <b>TECH</b>
+              </span>
+            </div>
+            <ul>
+              {DASH_NAV.map(({ key, Icon }, i) => (
+                <li key={key} className={i === 0 ? 'is-active' : undefined}>
+                  <Icon size={11} />
+                  {t(`landing.dash.nav.${key}`)}
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          <div className="dt-dash__main">
+            <div className="dt-dash__top">
+              <span className="dt-dash__title">{t('landing.dash.title')}</span>
+              <span className="dt-dash__user">
+                <Bell size={11} />
+                <i>DT</i>
+              </span>
+            </div>
+
+            <div className="dt-dash__kpis">
+              {DASH_KPIS.map(({ key, Icon }) => (
+                <div key={key} className="dt-kpi">
+                  <span className="dt-kpi__label">
+                    <Icon size={10} /> {t(`landing.dash.${key}`)}
+                  </span>
+                  <span className="dt-kpi__bar" />
+                </div>
+              ))}
+            </div>
+
+            <div className="dt-dash__row">
+              <div className="dt-dash__chart">
+                <span className="dt-dash__sub">{t('landing.dash.activity')}</span>
+                <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="dtArea" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stopColor="#0080ff" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#0080ff" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  {[0.25, 0.5, 0.75].map((g) => (
+                    <line key={g} x1="0" x2={w} y1={h * g} y2={h * g} className="dt-dash__grid" />
+                  ))}
+                  <path d={area} fill="url(#dtArea)" />
+                  <path d={line} className="dt-dash__line" pathLength={1} />
+                  {pts.map(([x, y], i) => (i % 2 === 1 ? <circle key={i} cx={x} cy={y} r="2.6" className="dt-dash__dot" /> : null))}
+                </svg>
+                <div className="dt-dash__months">
+                  {months.map((m) => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="dt-dash__donut">
+                <svg viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="15" className="dt-donut-track" />
+                  <circle cx="18" cy="18" r="15" className="dt-donut-value" pathLength={100} strokeDasharray="72 100" />
+                </svg>
                 <span>
-                  DYNESIS <b>TECH</b>
+                  <small>{t('landing.dash.progress')}</small>
                 </span>
-              </div>
-              <ul>
-                {DASH_NAV.map(({ key, Icon }, i) => (
-                  <li key={key} className={i === 0 ? 'is-active' : undefined}>
-                    <Icon size={11} />
-                    {t(`landing.dash.nav.${key}`)}
-                  </li>
-                ))}
-              </ul>
-            </aside>
-
-            <div className="dt-dash__main">
-              <div className="dt-dash__top">
-                <span className="dt-dash__title">{t('landing.dash.title')}</span>
-                <span className="dt-dash__user">
-                  <Bell size={11} />
-                  <i>DT</i>
-                </span>
-              </div>
-
-              <div className="dt-dash__kpis">
-                <div className="dt-kpi">
-                  <span className="dt-kpi__label">
-                    <FolderKanban size={10} /> {t('landing.dash.active')}
-                  </span>
-                  <strong>12</strong>
-                </div>
-                <div className="dt-kpi">
-                  <span className="dt-kpi__label">
-                    <Rocket size={10} /> {t('landing.dash.releases')}
-                  </span>
-                  <strong>98 %</strong>
-                </div>
-                <div className="dt-kpi">
-                  <span className="dt-kpi__label">
-                    <Activity size={10} /> {t('landing.dash.uptime')}
-                  </span>
-                  <strong>99,9 %</strong>
-                </div>
-              </div>
-
-              <div className="dt-dash__row">
-                <div className="dt-dash__chart">
-                  <span className="dt-dash__sub">{t('landing.dash.activity')}</span>
-                  <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="dtArea" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stopColor="#0080ff" stopOpacity="0.45" />
-                        <stop offset="100%" stopColor="#0080ff" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    {[0.25, 0.5, 0.75].map((g) => (
-                      <line key={g} x1="0" x2={w} y1={h * g} y2={h * g} className="dt-dash__grid" />
-                    ))}
-                    <path d={area} fill="url(#dtArea)" />
-                    <path d={line} className="dt-dash__line" pathLength={1} />
-                    {pts.map(([x, y], i) => (i % 2 === 1 ? <circle key={i} cx={x} cy={y} r="2.6" className="dt-dash__dot" /> : null))}
-                  </svg>
-                  <div className="dt-dash__months">
-                    {months.map((m) => (
-                      <span key={m}>{m}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="dt-dash__donut">
-                  <svg viewBox="0 0 36 36">
-                    <circle cx="18" cy="18" r="15" className="dt-donut-track" />
-                    <circle cx="18" cy="18" r="15" className="dt-donut-value" pathLength={100} strokeDasharray="87 100" />
-                  </svg>
-                  <span>
-                    <small>{t('landing.dash.progress')}</small>
-                    <b>87 %</b>
-                  </span>
-                </div>
               </div>
             </div>
           </div>
         </div>
-        <div className="dt-laptop__base">
-          <span className="dt-laptop__notch" />
-        </div>
-      </div>
+      </LaptopFrame>
     </div>
   );
 }
 
-/* ── Technology logos (part of the hero, as in the client's mockup) ── */
-// Real logos, standing still: a logo never moves (taste-skill).
-const STACK = [
-  { name: 'React', file: 'react' },
-  { name: 'Node.js', file: 'nodejs' },
-  { name: 'Python', file: 'python' },
-  { name: 'MongoDB', file: 'mongodb' },
-  { name: 'AWS', file: 'aws' },
-  { name: 'Docker', file: 'docker' },
-  { name: 'Kubernetes', file: 'kubernetes' }
-];
-
+/* ── Technology logos (part of the hero): Simple Icons marks, grey at rest, brand colour on hover ── */
 export function TechStrip() {
   const { t } = useTranslation();
   return (
@@ -194,10 +209,15 @@ export function TechStrip() {
           {t('landing.stack.label')}
         </p>
         <ul className="dt-stack__list" aria-labelledby="dt-stack-label">
-          {STACK.map(({ name, file }) => (
-            <li key={file}>
-              <img src={`/images/tech/${file}.svg`} alt="" width={28} height={28} decoding="async" />
-              <span>{name}</span>
+          {TECH_LOGOS.map(({ name, slug, hex, path, src }) => (
+            <li key={slug} className="dt-stack__logo" style={{ '--dt-brand': hex } as React.CSSProperties} title={name}>
+              {path ? (
+                <svg viewBox="0 0 24 24" width={32} height={32} role="img" aria-label={name} focusable="false">
+                  <path d={path} />
+                </svg>
+              ) : (
+                <img src={src} alt={name} width={40} height={40} decoding="async" />
+              )}
             </li>
           ))}
         </ul>
@@ -211,13 +231,16 @@ const STAT_ICONS = [Rocket, Layers, Users, Headset];
 
 export function StatsBand() {
   const { t, i18n } = useTranslation();
-  const figures = useRef<HTMLDListElement>(null);
+  const figures = useRef<HTMLUListElement>(null);
   // Dealt moment (taste-skill): the figures roll once like an odometer when the row comes on screen.
+  // Screen readers get the final value from the .sr-only copy; the rolling digits are aria-hidden.
+  // Under prefers-reduced-motion the moment does not run and the final value simply stands.
   useMoment(figures, i18n.language);
+  const value = (i: number) => (i === 1 ? HERO_PROOFS.projectsDelivered : t(`landing.stats.${i + 1}.value`));
   return (
     <div className="dt-hero__stats">
       <div className="wrap dt-container">
-        <dl
+        <ul
           className="dt-stats"
           aria-label={t('landing.stats.aria')}
           data-moment="counter-rolls"
@@ -226,17 +249,20 @@ export function StatsBand() {
           key={i18n.language}
         >
           {STAT_ICONS.map((Icon, i) => (
-            <div key={i} className="dt-stats__item">
+            <li key={i} className="dt-stats__item">
               <Icon className="dt-stats__icon" size={30} strokeWidth={1.6} aria-hidden />
-              <div className="dt-stats__text">
-                <dt className="dt-stats__label">{t(`landing.stats.${i + 1}.label`)}</dt>
-                <dd className="dt-stats__value" data-count>
-                  {t(`landing.stats.${i + 1}.value`)}
-                </dd>
-              </div>
-            </div>
+              <p className="dt-stats__text">
+                <span className="dt-stats__value">
+                  <span className="sr-only">{value(i)}</span>
+                  <span aria-hidden="true" data-count>
+                    {value(i)}
+                  </span>
+                </span>{' '}
+                <span className="dt-stats__label">{t(`landing.stats.${i + 1}.label`)}</span>
+              </p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </div>
   );

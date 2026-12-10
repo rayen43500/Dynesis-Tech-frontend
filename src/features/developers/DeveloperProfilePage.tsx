@@ -50,7 +50,7 @@ function PortfolioOverlay({
             <img
               key={img}
               src={resolveMediaUrl(img)}
-              alt=""
+              alt={`${project.title} — ${idx + 1}/${images.length}`}
               className={`dev-overlay__thumb${idx === activeIndex ? ' dev-overlay__thumb--active' : ''}`}
               onClick={() => setActiveIndex(idx)}
             />

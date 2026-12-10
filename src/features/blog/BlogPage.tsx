@@ -84,6 +84,7 @@ export function BlogPage() {
 
   return (
     <div className="blog-page-root">
+      <h1 className="sr-only">{t('blog.page.title')}</h1>
       {/* Featured News Hero Grid (shown when not filtering) */}
       {!isFiltering && (
         <FeaturedNewsBlog

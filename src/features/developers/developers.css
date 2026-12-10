@@ -45,7 +45,7 @@
   gap: 8px;
   padding: 13px 24px;
   border: 1px solid var(--tech-blue);
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   background: var(--tech-blue);
   font-family: var(--tech-font-mono);
   font-size: 12.5px;
@@ -310,7 +310,7 @@
   gap: 8px;
   padding: 10px 22px;
   border: 1px solid var(--tech-blue);
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   background: var(--tech-blue);
   font-family: var(--tech-font-mono);
   font-size: 12px;
@@ -462,7 +462,7 @@
   width: 36px;
   height: 36px;
   border: 1px solid #cccccc;
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   background: #ffffff;
   font-size: 16px;
   color: #444444;
@@ -485,7 +485,7 @@
 
 .dev-project-card {
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   cursor: pointer;
   border: none;
   padding: 0;

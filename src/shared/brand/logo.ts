@@ -6,6 +6,11 @@
 export const BRAND_LOGO = {
   /** Horizontal logo for light grounds (nav, footer, auth pages). */
   src: '/images/logo/dynesis-tech-logo.webp',
+  /**
+   * The horizontal logo without the small "SOFTWARE ENGINEERING" line, for narrow screens (< 1024px),
+   * where that line would be too small to read. Same intrinsic size as `src`.
+   */
+  srcCompact: '/images/logo/dynesis-tech-logo-compact.webp',
   /** Same logo for dark grounds: the T and "DYNESIS" in white. */
   srcOnDark: '/images/logo/dynesis-tech-logo-light.webp',
   /** The TD mark alone and the word block alone, for dark grounds (brand intro). */

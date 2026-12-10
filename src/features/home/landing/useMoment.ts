@@ -28,7 +28,7 @@ function loadMoments(): Promise<MomentsModule> {
   return loader;
 }
 
-function afterIntro(): Promise<void> {
+export function afterIntro(): Promise<void> {
   const html = document.documentElement;
   if (!html.classList.contains('dt-splash-lock')) return Promise.resolve();
   return new Promise((resolve) => {

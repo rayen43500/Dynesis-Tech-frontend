@@ -1,9 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CalendarDays, Check, Code2, Layers, ShieldCheck } from 'lucide-react';
-
-const HERO_FEATURE_ICONS = [Layers, Code2, ShieldCheck];
+import { ArrowRight, Check, Rocket, Smartphone, Star } from 'lucide-react';
 
 import { useHomePageContent } from '../../shared/hooks/useSiteContent';
 import { usePublicPricingPlans, type PricingPlan } from '../pricing/pricingHooks';
@@ -22,6 +20,8 @@ import {
   Testimonials,
   WhySection
 } from './landing/HomeSections';
+import { HERO_PROOFS } from './landing/proofs';
+import { PORTFOLIO_PATH, QUOTE_PATH } from '../../shared/constants/routes';
 
 import './andela-home.css';
 import './home-services.css';
@@ -108,10 +108,13 @@ export function AndelaHomePage() {
   const heroBgVideo = content.heroBackgroundVideo || (isVideoUrl(content.heroBackgroundImage) ? content.heroBackgroundImage : '');
   const heroBgImage = isVideoUrl(content.heroBackgroundImage) ? '' : content.heroBackgroundImage;
 
-  // Highlight the last word of the headline in brand blue (e.g. « croissance. »).
-  const headWords = (content.headline2 || '').trim().split(/\s+/);
-  const headLast = headWords.pop() || '';
-  const headLead = headWords.join(' ');
+  // Hero copy comes from the translations (not the CMS): the same text is pre-rendered into the HTML and
+  // shown after hydration, and the main call to action is the header's one, word for word.
+  const proofs = [
+    { Icon: Rocket, value: HERO_PROOFS.projectsDelivered, label: t('home.hero.proofs.projects') },
+    { Icon: Smartphone, value: HERO_PROOFS.appsPublished, label: t('home.hero.proofs.apps') },
+    { Icon: Star, value: HERO_PROOFS.clientRating, label: t('home.hero.proofs.rating') }
+  ];
 
   const testimonials = (content.testimonials || [])
     .filter((item) => item.quote.trim() && item.name.trim())
@@ -135,31 +138,34 @@ export function AndelaHomePage() {
         <div className="wrap dt-container dt-hero__grid">
           <div className="dt-hero__copy">
             <h1 className="dt-h1" id="dt-hero-title">
-              <span className="dt-h1__line">{content.headline1}</span>
-              {headLead ? <span className="dt-h1__line">{headLead}</span> : null}
-              <span className="dt-accent">{headLast}</span>
+              <span className="dt-h1__line">{t('home.hero.title.line1')}</span>{' '}
+              <span className="dt-h1__line">
+                <span className="dt-accent">{t('home.hero.title.accent')}</span>
+                {t('home.hero.title.line2')}
+              </span>
             </h1>
-            <p className="dt-hero__sub">{content.subheading}</p>
+            <p className="dt-hero__sub">{t('home.hero.subheading')}</p>
 
             <div className="dt-hero__actions">
-              <Link to={content.button1Href || '/contact'} className="dt-btn dt-btn--primary dt-btn--lg">
-                {content.button1} <ArrowRight size={18} aria-hidden />
+              <Link to={QUOTE_PATH} className="dt-btn dt-btn--primary dt-btn--lg">
+                {t('landing.nav.cta')} <ArrowRight size={18} aria-hidden />
               </Link>
-              <Link to={content.button2Href || '/contact'} className="dt-btn dt-btn--outline dt-btn--lg">
-                <CalendarDays size={18} aria-hidden className="dt-btn__lead" /> {content.button2}
+              <Link to={PORTFOLIO_PATH} className="dt-btn dt-btn--outline dt-btn--lg">
+                {t('home.cta.portfolio')}
               </Link>
             </div>
+            <p className="dt-hero__reassurance">{t('home.hero.reassurance')}</p>
 
-            <ul className="dt-hero__features" aria-label={t('home.hero.featuresAria')}>
-              {content.features.filter(Boolean).map((feature, i) => {
-                const Icon = HERO_FEATURE_ICONS[i % HERO_FEATURE_ICONS.length];
-                return (
-                  <li key={feature}>
-                    <Icon size={22} strokeWidth={1.8} aria-hidden />
-                    <span>{feature}</span>
-                  </li>
-                );
-              })}
+            {/* TODO(Dynesis): the values live in ./landing/proofs.ts — replace the placeholders with real figures. */}
+            <ul className="dt-hero__proofs" aria-label={t('home.hero.proofs.aria')}>
+              {proofs.map(({ Icon, value, label }) => (
+                <li key={label}>
+                  <Icon size={20} strokeWidth={1.8} aria-hidden />
+                  <span>
+                    <strong>{value}</strong> {label}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -201,19 +207,31 @@ export function AndelaHomePage() {
   );
 }
 
-function ServiceCard({ plan, index }: { plan: PricingPlan; index: number }) {
+/** Price shown as "on quote" (« Sur devis »): the card then gives an indicative starting price. */
+function isQuotePrice(price?: string) {
+  return /devis|quote/i.test(price || '');
+}
+
+/**
+ * TODO(Dynesis): indicative starting price of the "Application sur mesure" offer (e.g. '8 000 €').
+ * Used when the plan from the API has no `startingFrom` field of its own.
+ */
+const CUSTOM_PLAN_STARTING_FROM = 'X €';
+
+function ServiceCard({ plan, headingLevel }: { plan: PricingPlan; headingLevel: 'h2' | 'h3' }) {
   const { t } = useTranslation();
+  const HeadingTag = headingLevel;
   const isRecommended = plan.highlighted || !!plan.badgeLabel;
   const badgeText = plan.badgeLabel || t('landing.offers.recommended');
   const priceNote = plan.priceNote ?? '';
+  const startingFrom = plan.startingFrom || (isQuotePrice(plan.price) ? CUSTOM_PLAN_STARTING_FROM : '');
 
   return (
     <article className={`tech-svc-card${isRecommended ? ' tech-svc-card--recommended' : ''}`}>
       {isRecommended ? <div className="tech-svc-card__badge">{badgeText}</div> : null}
 
       <div className="tech-svc-card__top">
-        <h3 className="tech-svc-card__title">{plan.name}</h3>
-        <span className="tech-svc-card__index">{String(index + 1).padStart(2, '0')}</span>
+        <HeadingTag className="tech-svc-card__title">{plan.name}</HeadingTag>
       </div>
 
       <p className="tech-svc-card__desc">{plan.description}</p>
@@ -221,6 +239,11 @@ function ServiceCard({ plan, index }: { plan: PricingPlan; index: number }) {
       <div className="tech-svc-card__pricing">
         <span className="tech-svc-card__amount">{plan.price}</span>
         {priceNote ? <span className="tech-svc-card__unit">{priceNote}</span> : null}
+        {startingFrom ? (
+          <span className="tech-svc-card__from">
+            {t('landing.offers.startingFrom')} <strong>{startingFrom}</strong>
+          </span>
+        ) : null}
       </div>
 
       <ul className="tech-svc-card__features">
@@ -237,7 +260,7 @@ function ServiceCard({ plan, index }: { plan: PricingPlan; index: number }) {
       </ul>
 
       <Link
-        to={plan.category === 'custom' ? '/work-with-us' : plan.ctaHref || '/contact'}
+        to={plan.category === 'custom' ? QUOTE_PATH : plan.ctaHref || '/contact'}
         id={`home-svc-cta-${plan._id}`}
         className="tech-svc-card__cta"
       >
@@ -283,7 +306,7 @@ export function HomePricingSection({ showHeader = true }: { showHeader?: boolean
           {plans
             .filter((p) => p.visible !== false)
             .map((plan, index) => (
-              <ServiceCard key={plan._id || index} plan={plan} index={index} />
+              <ServiceCard key={plan._id || index} plan={plan} headingLevel={showHeader ? 'h3' : 'h2'} />
             ))}
         </div>
 

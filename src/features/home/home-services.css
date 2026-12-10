@@ -54,14 +54,14 @@
   font: 600 13px/1 var(--dt-font, 'Inter', sans-serif);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--dt-blue-ink, #0068d6);
+  color: var(--dt-blue-ink, var(--dt-blue-ink));
 }
 .tech-services__header .tech-section-eyebrow::before {
   content: '';
   width: 22px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--dt-cyan, #00c8e6), var(--dt-blue, #0080ff));
+  background: linear-gradient(90deg, var(--dt-cyan, #00c8e6), var(--dt-blue, var(--dt-blue)));
 }
 .tech-services__header .tech-section-title {
   font-family: var(--dt-font-display, 'Inter', sans-serif);
@@ -96,7 +96,7 @@
   display: flex;
   flex-direction: column;
   padding: 36px 30px 30px;
-  border-radius: 22px;
+  border-radius: var(--dt-radius);
   border: 1px solid var(--dt-line, #e5eaf1);
   background: #fff;
   box-shadow: 0 1px 2px rgba(10, 22, 40, 0.04), 0 12px 32px -16px rgba(10, 22, 40, 0.14);
@@ -104,7 +104,7 @@
 }
 .tech-svc-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 128, 255, 0.28);
+  border-color: rgb(var(--dt-blue-rgb) / 0.28);
   box-shadow: 0 2px 4px rgba(10, 22, 40, 0.04), 0 24px 48px -20px rgba(0, 80, 180, 0.28);
 }
 
@@ -125,7 +125,7 @@
   right: 18px;
   padding: 7px 12px;
   border-radius: 999px;
-  background: var(--dt-blue-ink, #0068d6);
+  background: var(--dt-blue-ink, var(--dt-blue-ink));
   color: #fff;
   font: 700 11px/1 var(--dt-font, 'Inter', sans-serif);
   letter-spacing: 0.06em;
@@ -137,15 +137,6 @@
   align-items: flex-start;
   gap: 12px;
   margin-bottom: 12px;
-}
-.tech-svc-card__index {
-  order: -1;
-  flex-shrink: 0;
-  font: 700 12px/1.9 var(--dt-font, 'Inter', sans-serif);
-  color: var(--dt-blue-ink, #0068d6);
-}
-.tech-svc-card--recommended .tech-svc-card__index {
-  color: var(--dt-cyan, #00c8e6);
 }
 .tech-svc-card__title {
   margin: 0;
@@ -173,6 +164,7 @@
 
 .tech-svc-card__pricing {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 6px;
   padding-bottom: 24px;
@@ -196,6 +188,23 @@
 }
 .tech-svc-card--recommended .tech-svc-card__unit {
   color: rgba(226, 236, 250, 0.6);
+}
+/* "À partir de …" under a price given "on quote" */
+.tech-svc-card__from {
+  flex-basis: 100%;
+  margin-top: 6px;
+  font: 400 14px/1.4 var(--dt-font);
+  color: var(--dt-body);
+}
+.tech-svc-card__from strong {
+  font-weight: 700;
+  color: var(--dt-ink);
+}
+.tech-svc-card--recommended .tech-svc-card__from {
+  color: rgba(226, 236, 250, 0.8);
+}
+.tech-svc-card--recommended .tech-svc-card__from strong {
+  color: #fff;
 }
 
 .tech-svc-card__features {
@@ -226,12 +235,12 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--dt-blue, #0080ff);
-  background: rgba(0, 128, 255, 0.1);
+  color: var(--dt-blue, var(--dt-blue));
+  background: rgb(var(--dt-blue-rgb) / 0.1);
 }
 .tech-svc-card--recommended .tech-svc-card__check {
   color: #fff;
-  background: linear-gradient(140deg, var(--dt-cyan, #00c8e6), var(--dt-blue, #0080ff));
+  background: linear-gradient(140deg, var(--dt-cyan, #00c8e6), var(--dt-blue, var(--dt-blue)));
 }
 .tech-svc-card__divider {
   display: none;
@@ -244,7 +253,7 @@
   gap: 8px;
   height: 48px;
   margin-top: auto;
-  border-radius: 10px;
+  border-radius: var(--dt-radius);
   border: 1.5px solid #0b1a3a;
   background: #fff;
   color: #0b1a3a;
@@ -258,9 +267,9 @@
 }
 .tech-svc-card--recommended .tech-svc-card__cta {
   border-color: transparent;
-  background: var(--dt-blue-ink, #0068d6);
+  background: var(--dt-blue-ink, var(--dt-blue-ink));
   color: #fff;
-  box-shadow: 0 10px 28px -10px rgba(0, 128, 255, 0.8);
+  box-shadow: 0 10px 28px -10px rgb(var(--dt-blue-rgb) / 0.8);
 }
 .tech-svc-card--recommended .tech-svc-card__cta:hover {
   background: var(--dt-blue-ink-hover, #0058b8);
@@ -274,7 +283,7 @@
 }
 .tech-svc-card a:focus-visible,
 .tech-services__banner a:focus-visible {
-  outline: 2px solid var(--dt-blue, #0080ff);
+  outline: 2px solid var(--dt-blue, var(--dt-blue));
   outline-offset: 3px;
 }
 
@@ -286,8 +295,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-radius: 22px;
-  border: 1px solid rgba(0, 128, 255, 0.16);
+  border-radius: var(--dt-radius);
+  border: 1px solid rgb(var(--dt-blue-rgb) / 0.16);
   background: linear-gradient(110deg, #eef6ff, #f4fdff);
 }
 .tech-services__banner-title {
@@ -308,8 +317,8 @@
   gap: 8px;
   height: 48px;
   padding: 0 22px;
-  border-radius: 10px;
-  background: var(--dt-blue-ink, #0068d6);
+  border-radius: var(--dt-radius);
+  background: var(--dt-blue-ink, var(--dt-blue-ink));
   color: #fff;
   font: 600 15px/1 var(--dt-font, 'Inter', sans-serif);
   white-space: nowrap;

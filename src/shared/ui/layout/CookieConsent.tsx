@@ -20,6 +20,12 @@ export function CookieConsent() {
     }
   }, []);
 
+  // While the banner is open, the floating assistant button steps aside on small screens (chatbot.css).
+  useEffect(() => {
+    document.documentElement.classList.toggle('dt-consent-open', visible);
+    return () => document.documentElement.classList.remove('dt-consent-open');
+  }, [visible]);
+
   function accept() {
     localStorage.setItem(CONSENT_KEY, 'accepted');
     setVisible(false);

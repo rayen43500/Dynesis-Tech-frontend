@@ -26,10 +26,35 @@
   # Vite will read VITE_* env vars from the Netlify dashboard
   # Set VITE_API_BASE_URL in Netlify > Site Settings > Environment Variables
 
-# ── SPA Routing: redirect all routes to index.html ────────────────────────
+# ── SEO files: always served as themselves, never rewritten to the app ────
+[[redirects]]
+  from   = "/robots.txt"
+  to     = "/robots.txt"
+  status = 200
+
+[[redirects]]
+  from   = "/sitemap.xml"
+  to     = "/sitemap.xml"
+  status = 200
+
+# ── Legacy address: /pricing became /services ─────────────────────────────
+[[redirects]]
+  from   = "/pricing"
+  to     = "/services"
+  status = 301
+
+[[redirects]]
+  from   = "/en/pricing"
+  to     = "/en/services"
+  status = 301
+
+# ── SPA Routing ───────────────────────────────────────────────────────────
+# Public pages are pre-rendered (scripts/prerender.mjs): Netlify serves /services from services.html
+# and /en/services from en/services.html, because a rewrite without `force` never shadows a real file.
+# Every other route (dashboards, /login, /blog/<slug>…) gets the empty app shell.
 [[redirects]]
   from   = "/*"
-  to     = "/index.html"
+  to     = "/app.html"
   status = 200
 
 # ── Security Headers ─────────────────────────────────────────────────────
@@ -53,6 +78,16 @@
       frame-src   https://accounts.google.com;
     """
 
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
 
 # ── Cache static assets ───────────────────────────────────────────────────
 [[headers]]

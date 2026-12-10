@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { endpoints } from '../../shared/api/endpoints';
 import { LoadingState } from '../../shared/ui/feedback/LoadingState';
 import { FeaturedNewsBlog } from './FeaturedNewsBlog';
+import { useSeoOverride } from '../../shared/seo/SeoManager';
 import './blog-article.css';
 
 function getLocalized(value: { en?: string; fr?: string } | undefined, lang: string) {
@@ -25,6 +26,13 @@ export function BlogArticlePage() {
       return res.data?.data;
     }
   });
+
+  // Article pages are not pre-rendered: their <title> and description come from the article itself.
+  const seo = query.data?.seo;
+  useSeoOverride(
+    getLocalized(seo?.metaTitle, lang) || getLocalized(query.data?.title, lang) || undefined,
+    getLocalized(seo?.metaDescription, lang) || getLocalized(query.data?.excerpt, lang) || undefined
+  );
 
   if (query.isLoading) {
     return (

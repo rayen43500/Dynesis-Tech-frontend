@@ -1,56 +1,94 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import i18n from 'i18next';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import i18next, { type i18n as I18nInstance } from 'i18next';
 import { initReactI18next, I18nextProvider } from 'react-i18next';
 
 import en from '../../locales/en.json';
 import fr from '../../locales/fr.json';
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_STORAGE_KEY,
+  languageFromPath,
+  switchLanguageUrl,
+  type Language
+} from '../../shared/i18n/locale';
+
+export type { Language } from '../../shared/i18n/locale';
 
 const resources = {
   en: { translation: en },
   fr: { translation: fr }
 };
 
-if (!i18n.isInitialized) {
-  const stored = localStorage.getItem('language');
-  const initialLng = stored === 'en' || stored === 'fr' ? stored : 'fr';
-
-  i18n.use(initReactI18next).init({
+/** One i18next instance per app root (a fresh one per page on the server, so renders never share state). */
+export function createI18n(language: Language): I18nInstance {
+  const instance = i18next.createInstance();
+  instance.use(initReactI18next).init({
     resources,
-    lng: initialLng,
-    fallbackLng: 'fr',
-    interpolation: { escapeValue: false }
+    lng: language,
+    fallbackLng: DEFAULT_LANGUAGE,
+    interpolation: { escapeValue: false },
+    initImmediate: false
   });
+  return instance;
 }
-
-type Language = 'en' | 'fr';
 
 type I18nContextValue = {
   language: Language;
+  /** Switch language: moves to the same page under the other language's URL (/services ⇄ /en/services). */
   setLanguage: (l: Language) => void;
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    const stored = localStorage.getItem('language');
-    if (stored === 'en' || stored === 'fr') return stored;
-    return 'fr';
-  });
+function currentPathLanguage(): Language {
+  return typeof window === 'undefined' ? DEFAULT_LANGUAGE : languageFromPath(window.location.pathname);
+}
+
+/**
+ * The language is read from the URL (French at the root, English under /en), so a page has the same
+ * content on the server (pre-rendering) and in the browser. `initialLanguage` is given on the server.
+ */
+export function I18nProvider({ children, initialLanguage }: { children: React.ReactNode; initialLanguage?: Language }) {
+  const [language, setLanguageState] = useState<Language>(() => initialLanguage ?? currentPathLanguage());
+  const [i18n] = useState(() => createI18n(language));
 
   useEffect(() => {
-    i18n.changeLanguage(language);
-    localStorage.setItem('language', language);
     document.documentElement.lang = language;
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      /* storage unavailable (private mode): the URL still carries the language */
+    }
   }, [language]);
 
-  const value = useMemo<I18nContextValue>(
-    () => ({
-      language,
-      setLanguage: setLanguageState
-    }),
-    [language]
+  // Resources are bundled, so changeLanguage is synchronous: the next render reads the new language.
+  const applyLanguage = useCallback(
+    (next: Language) => {
+      if (i18n.language !== next) i18n.changeLanguage(next);
+      setLanguageState(next);
+    },
+    [i18n]
   );
+
+  // Back / forward across a language switch: follow the URL.
+  useEffect(() => {
+    const onPopState = () => applyLanguage(languageFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [applyLanguage]);
+
+  const setLanguage = useCallback(
+    (next: Language) => {
+      if (typeof window === 'undefined') return;
+      if (languageFromPath(window.location.pathname) !== next) {
+        window.history.pushState(window.history.state, '', switchLanguageUrl(window.location, next));
+      }
+      applyLanguage(next);
+    },
+    [applyLanguage]
+  );
+
+  const value = useMemo<I18nContextValue>(() => ({ language, setLanguage }), [language, setLanguage]);
 
   return (
     <I18nextProvider i18n={i18n}>

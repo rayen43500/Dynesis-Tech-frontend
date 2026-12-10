@@ -1,0 +1,87 @@
+/* ─────────────────────────────────────────────────────────────
+   The Digital Assembly (home hero): the 3D stage. It takes the page's full content width; its
+   height lets the finished page fill it and stays under one screen, so it can be pinned while
+   the page comes apart. Tokens: ../site-nav.css.
+   ───────────────────────────────────────────────────────────── */
+
+.dt-asm {
+  position: relative;
+}
+.dt-asm__pin {
+  position: relative;
+  width: 100%;
+}
+
+/* the shape of the finished page (wide, 7:4), never taller than the space under the navigation */
+.dt-asm__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7 / 4;
+  max-height: calc(100svh - 150px);
+}
+.dt-asm__canvas {
+  opacity: 0;
+  transition: opacity 0.9s var(--dt-ease);
+}
+.dt-asm.is-live .dt-asm__canvas,
+.dt-asm.is-still-render .dt-asm__canvas {
+  opacity: 1;
+}
+.dt-asm.is-still-render .dt-asm__canvas {
+  transition: none;
+}
+.dt-asm__still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* the page turns with the pointer (or the finger, sideways: a vertical swipe still scrolls) */
+.dt-asm.is-interactive .dt-asm__stage {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dt-asm.is-interactive .dt-asm__stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* for the keyboard: hidden until focused, then a small pill under the stage */
+.dt-asm__replay {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--dt-ink);
+  border-radius: 999px;
+  background: #fff;
+  font: 600 14px/1 var(--dt-font);
+  color: var(--dt-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.dt-asm__replay:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  outline: 2px solid var(--dt-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .dt-asm__stage {
+    aspect-ratio: 7 / 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-asm__canvas,
+  .dt-asm__replay {
+    transition: none;
+  }
+}

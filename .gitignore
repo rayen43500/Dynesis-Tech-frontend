@@ -42,3 +42,6 @@ coverage/
 
 # TypeScript
 *.tsbuildinfo
+
+# Pre-rendering server bundle (build artefact)
+dist-ssr/

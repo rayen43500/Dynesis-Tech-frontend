@@ -2,10 +2,10 @@
 :root {
   --tech-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --tech-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-  --tech-blue: #0080ff;
+  --tech-blue: var(--dt-blue);
   --tech-blue-hover: #0070e0;
-  --tech-blue-subtle: rgba(0, 128, 255, 0.06);
-  --tech-blue-border: rgba(0, 128, 255, 0.35);
+  --tech-blue-subtle: rgb(var(--dt-blue-rgb) / 0.06);
+  --tech-blue-border: rgb(var(--dt-blue-rgb) / 0.35);
   --tech-border: #e2e8f0;
   --tech-border-light: #f1f5f9;
   --tech-card-bg: #ffffff;
@@ -67,7 +67,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 8% 20%, rgba(0, 128, 255, 0.06) 0%, transparent 45%),
+  background: radial-gradient(circle at 8% 20%, rgb(var(--dt-blue-rgb) / 0.06) 0%, transparent 45%),
               linear-gradient(135deg, rgba(238, 247, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%);
   pointer-events: none;
 }
@@ -103,8 +103,8 @@
   background: rgba(255, 255, 255, 0.85);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 128, 255, 0.28);
-  box-shadow: 0 4px 16px rgba(0, 128, 255, 0.08);
+  border: 1px solid rgb(var(--dt-blue-rgb) / 0.28);
+  box-shadow: 0 4px 16px rgb(var(--dt-blue-rgb) / 0.08);
   padding: 6px 14px;
   border-radius: 9999px;
   font-family: var(--tech-font-mono);
@@ -194,13 +194,13 @@
 
 .tech-hero__rotating-word {
   display: inline-block;
-  background: linear-gradient(135deg, #0080ff 0%, #00d2ff 60%, #38bdf8 100%);
+  background: linear-gradient(135deg, var(--dt-blue) 0%, #00d2ff 60%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   position: relative;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, filter 0.35s ease;
   transform-origin: 50% 50%;
-  filter: drop-shadow(0 2px 14px rgba(0, 128, 255, 0.28));
+  filter: drop-shadow(0 2px 14px rgb(var(--dt-blue-rgb) / 0.28));
   white-space: nowrap;
 }
 
@@ -248,7 +248,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 14px 24px;
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   transition: all 0.16s ease;
   white-space: nowrap;
 }
@@ -303,7 +303,7 @@
   justify-content: space-between;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 24px 48px -18px rgba(0, 128, 255, 0.12), 0 10px 24px -10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 24px 48px -18px rgb(var(--dt-blue-rgb) / 0.12), 0 10px 24px -10px rgba(0, 0, 0, 0.05);
   cursor: pointer;
 }
 
@@ -313,7 +313,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  background: radial-gradient(circle at 50% 50%, rgba(0, 128, 255, 0.07) 0%, rgba(255, 255, 255, 0) 72%);
+  background: radial-gradient(circle at 50% 50%, rgb(var(--dt-blue-rgb) / 0.07) 0%, rgba(255, 255, 255, 0) 72%);
   padding: 36px;
   perspective: 1200px;
   transform-style: preserve-3d;
@@ -352,23 +352,23 @@
 @keyframes rotateLeftRight3D {
   0% {
     transform: perspective(1000px) rotateY(-28deg) rotateX(4deg) translateY(0px) scale(0.97);
-    filter: drop-shadow(-20px 22px 24px rgba(0, 128, 255, 0.22));
+    filter: drop-shadow(-20px 22px 24px rgb(var(--dt-blue-rgb) / 0.22));
   }
   25% {
     transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-8px) scale(1.02);
-    filter: drop-shadow(0px 26px 30px rgba(0, 128, 255, 0.28));
+    filter: drop-shadow(0px 26px 30px rgb(var(--dt-blue-rgb) / 0.28));
   }
   50% {
     transform: perspective(1000px) rotateY(28deg) rotateX(-4deg) translateY(0px) scale(0.97);
-    filter: drop-shadow(20px 22px 24px rgba(0, 128, 255, 0.22));
+    filter: drop-shadow(20px 22px 24px rgb(var(--dt-blue-rgb) / 0.22));
   }
   75% {
     transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-8px) scale(1.02);
-    filter: drop-shadow(0px 26px 30px rgba(0, 128, 255, 0.28));
+    filter: drop-shadow(0px 26px 30px rgb(var(--dt-blue-rgb) / 0.28));
   }
   100% {
     transform: perspective(1000px) rotateY(-28deg) rotateX(4deg) translateY(0px) scale(0.97);
-    filter: drop-shadow(-20px 22px 24px rgba(0, 128, 255, 0.22));
+    filter: drop-shadow(-20px 22px 24px rgb(var(--dt-blue-rgb) / 0.22));
   }
 }
 
@@ -401,19 +401,19 @@
   height: 7px;
   border-radius: 50%;
   background: var(--tech-blue);
-  box-shadow: 0 0 0 0 rgba(0, 128, 255, 0.7);
+  box-shadow: 0 0 0 0 rgb(var(--dt-blue-rgb) / 0.7);
   animation: liveDotPulse 2s infinite;
 }
 
 @keyframes liveDotPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(0, 128, 255, 0.7);
+    box-shadow: 0 0 0 0 rgb(var(--dt-blue-rgb) / 0.7);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(0, 128, 255, 0);
+    box-shadow: 0 0 0 7px rgb(var(--dt-blue-rgb) / 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(0, 128, 255, 0);
+    box-shadow: 0 0 0 0 rgb(var(--dt-blue-rgb) / 0);
   }
 }
 
@@ -866,7 +866,7 @@
 
 .tech-hero--has-custom-bg .tech-hero__line--accent {
   display: inline !important;
-  color: #0080ff !important;
+  color: var(--dt-blue) !important;
   text-shadow: none !important;
 }
 
@@ -891,9 +891,9 @@
 }
 
 .tech-hero--has-custom-bg .tech-btn--primary {
-  background: #0080ff;
+  background: var(--dt-blue);
   color: #ffffff;
-  border-color: #0080ff;
+  border-color: var(--dt-blue);
 }
 
 .tech-hero--has-custom-bg .tech-btn--primary:hover {
@@ -1120,7 +1120,7 @@
 .tech-hero__eyebrow {
   margin: 0 0 20px;
   padding: 8px 13px;
-  border: 1px solid rgba(0, 128, 255, 0.16);
+  border: 1px solid rgb(var(--dt-blue-rgb) / 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
   color: #1264b3;
@@ -1185,7 +1185,7 @@
   height: 19px;
   place-items: center;
   border-radius: 50%;
-  background: rgba(0, 128, 255, 0.1);
+  background: rgb(var(--dt-blue-rgb) / 0.1);
   color: var(--tech-blue);
   font-size: 12px;
   font-weight: 800;
@@ -1198,7 +1198,7 @@
 .tech-btn {
   min-height: 50px;
   padding: 0 22px;
-  border-radius: 11px;
+  border-radius: var(--dt-radius);
   font-family: var(--tech-font-sans);
   font-size: 14px;
   font-weight: 650;
@@ -1217,7 +1217,7 @@
 
 .tech-btn--secondary {
   border-color: #d7e0eb;
-  border-radius: 11px;
+  border-radius: var(--dt-radius);
 }
 
 .tech-hero--has-custom-bg {
@@ -1290,7 +1290,7 @@
   min-height: 0;
   padding: 28px;
   border: 1px solid #e6edf5 !important;
-  border-radius: 16px;
+  border-radius: var(--dt-radius);
   box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
 }
 

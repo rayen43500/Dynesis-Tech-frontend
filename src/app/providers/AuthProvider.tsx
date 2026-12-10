@@ -25,13 +25,19 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function readStoredToken(): string | null {
+  // No storage on the server (pre-rendering): pages are rendered for an anonymous visitor.
+  if (typeof window === 'undefined') return null;
+  return localStorage.getItem('access_token');
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>(() => {
-    return localStorage.getItem('access_token') ? 'loading' : 'unauthenticated';
+    return readStoredToken() ? 'loading' : 'unauthenticated';
   });
   const [user, setUser] = useState<User | null>(null);
   const [accessToken, setAccessTokenState] = useState<string | null>(() => {
-    return localStorage.getItem('access_token');
+    return readStoredToken();
   });
 
   const accessTokenSetter = (token: string | null) => {

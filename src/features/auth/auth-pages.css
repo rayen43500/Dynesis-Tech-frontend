@@ -209,7 +209,7 @@ body.auth-route {
 .auth-input {
   height: 46px;
   border: 1.5px solid #e0e0e0;
-  border-radius: 10px;
+  border-radius: var(--dt-radius);
   padding: 0 16px 0 42px;
   font-family: var(--font-sans);
   font-size: 15px;
@@ -260,7 +260,7 @@ body.auth-route {
   height: 48px;
   background: var(--color-dark);
   color: white;
-  border-radius: 10px;
+  border-radius: var(--dt-radius);
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 500;
@@ -312,7 +312,7 @@ body.auth-route {
 
 .auth-activation-card {
   border: 1px solid #e8e8e8;
-  border-radius: 12px;
+  border-radius: var(--dt-radius);
   padding: 20px;
   background: #ffffff;
 }
@@ -355,7 +355,7 @@ body.auth-route {
 .auth-social {
   height: 42px;
   border: 1.5px solid #e0e0e0;
-  border-radius: 10px;
+  border-radius: var(--dt-radius);
   background: white;
   font-family: var(--font-sans);
   font-size: 14px;
@@ -615,7 +615,7 @@ body.auth-route {
   margin-bottom: 24px;
   padding: 12px 16px;
   border-left: 3px solid #087cf0;
-  border-radius: 8px;
+  border-radius: var(--dt-radius);
   background: #eaf4ea;
 }
 

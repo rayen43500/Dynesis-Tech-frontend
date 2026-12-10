@@ -120,8 +120,11 @@
 
 .public-footer__bar-brand-logo {
   display: block;
+  flex-shrink: 0;
   width: auto;
+  max-width: 100%;
   height: 40px;
+  object-fit: contain;
 }
 
 .public-footer__copyright {
@@ -148,7 +151,7 @@
 }
 
 .public-footer__bar-policy:hover {
-  color: #0080ff;
+  color: var(--dt-blue);
 }
 
 .public-footer__social {
@@ -203,7 +206,7 @@
 .public-footer__newsletter-input {
   width: 100%;
   padding: 0.6rem 2.5rem 0.6rem 0.85rem;
-  border-radius: 8px;
+  border-radius: var(--dt-radius);
   border: 1px solid hsl(var(--color-border));
   background: hsl(var(--color-surface-2, var(--color-surface)));
   color: hsl(var(--color-text));
@@ -227,7 +230,7 @@
   width: 32px;
   height: 32px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--dt-radius);
   background: hsl(var(--color-accent, hsl(var(--color-accent))));
   color: #ffffff;
   cursor: pointer;
@@ -344,7 +347,7 @@
 .public-footer__link:hover,
 .public-footer__item--link:hover,
 .public-footer__bar-policy:hover {
-  color: #0068d6;
+  color: var(--dt-blue-ink);
 }
 .public-footer__newsletter-label {
   display: block;
@@ -374,15 +377,15 @@
   padding-left: 1.1rem;
 }
 .public-footer__newsletter-input:focus {
-  border-color: #0080ff;
-  box-shadow: 0 0 0 3px rgba(0, 128, 255, 0.16);
+  border-color: var(--dt-blue);
+  box-shadow: 0 0 0 3px rgb(var(--dt-blue-rgb) / 0.16);
 }
 .public-footer__newsletter-btn {
   right: 5px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #0080ff;
+  background: var(--dt-blue);
 }
 .public-footer__bar {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -409,11 +412,18 @@
 .public-footer__social-link:hover {
   opacity: 1;
   color: #fff;
-  background: #0068d6;
-  border-color: #0068d6;
+  background: var(--dt-blue-ink);
+  border-color: var(--dt-blue-ink);
 }
 .public-footer a:focus-visible,
 .public-footer button:focus-visible {
-  outline: 2px solid #0080ff;
+  outline: 2px solid var(--dt-blue);
   outline-offset: 3px;
+}
+
+/* Phones: room under the last line so the floating 56px assistant button never covers footer links. */
+@media (max-width: 768px) {
+  .public-footer__bar {
+    padding-bottom: calc(56px + var(--space-6));
+  }
 }

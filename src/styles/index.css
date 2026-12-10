@@ -54,6 +54,35 @@ body {
   height: 100%;
 }
 
+/* Keyboard focus is always visible (components may draw their own; this is the floor). */
+:where(a[href], button, summary, [role='button'], [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: var(--dt-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Touch screens: icon buttons and small controls get a 44 × 44 px hit area. */
+@media (pointer: coarse) {
+  :where(.blog-search-clear, .cookie-consent__btn, .public-footer__social a, .chatbot-header__close, .chatbot-send-btn) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.dt-fade-in {
+  animation: dt-fade-in var(--dt-fade-duration, 0.25s) ease-out var(--dt-fade-delay, 0s) both;
+}
+@keyframes dt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-fade-in {
+    animation: none;
+  }
+}
+
 html.page-fade-out,
 html.page-fade-out body {
   opacity: 0;
@@ -64,10 +93,10 @@ html.page-fade-out body {
 :root {
   --tech-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --tech-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-  --tech-blue: #0080ff;
+  --tech-blue: var(--dt-blue);
   --tech-blue-hover: #0070e0;
-  --tech-blue-subtle: rgba(0, 128, 255, 0.06);
-  --tech-blue-border: rgba(0, 128, 255, 0.35);
+  --tech-blue-subtle: rgb(var(--dt-blue-rgb) / 0.06);
+  --tech-blue-border: rgb(var(--dt-blue-rgb) / 0.35);
   --tech-border: #e2e8f0;
   --tech-border-light: #f1f5f9;
   --tech-card-bg: #ffffff;
@@ -87,7 +116,7 @@ html.page-fade-out body {
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 13px 22px;
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   transition: all 0.16s ease;
   white-space: nowrap;
   cursor: pointer;
@@ -149,7 +178,7 @@ html.page-fade-out body {
   font-family: var(--tech-font-mono, 'JetBrains Mono', 'SF Mono', monospace);
   font-size: 13px;
   font-weight: 800;
-  color: #0080ff;
+  color: var(--dt-blue);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -159,7 +188,7 @@ html.page-fade-out body {
   width: 180px;
   max-width: 28vw;
   height: 2px;
-  background: #0080ff;
+  background: var(--dt-blue);
   border-radius: 2px;
   opacity: 0.85;
 }

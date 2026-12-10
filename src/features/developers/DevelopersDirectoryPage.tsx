@@ -14,18 +14,8 @@ export function DevelopersDirectoryPage() {
   const { language } = useI18n();
   const query = useDevelopersDirectory(language);
 
-  if (query.isLoading) return <LoadingState label={t('developers.directory.loading')} />;
-
-  if (query.isError) {
-    return (
-      <EmptyState
-        title={t('developers.directory.error.title')}
-        description={t('developers.directory.error.sub')}
-        badge={t('common.tryAgain')}
-      />
-    );
-  }
-
+  // The heading and intro are always rendered (they are in the pre-rendered HTML); only the grid
+  // waits for the API.
   const developers = query.data || [];
 
   return (
@@ -44,6 +34,14 @@ export function DevelopersDirectoryPage() {
         <div className="dev-directory__right">
           <div className="dev-directory__map-bg" aria-hidden />
           <div className="dev-directory__grid">
+          {query.isLoading ? <LoadingState label={t('developers.directory.loading')} /> : null}
+          {query.isError ? (
+            <EmptyState
+              title={t('developers.directory.error.title')}
+              description={t('developers.directory.error.sub')}
+              badge={t('common.tryAgain')}
+            />
+          ) : null}
           {developers.map((dev) => (
             <Link key={dev.id} to={`/developers/${dev.id}`} className="dev-card">
               <div className="dev-card__photo-wrap">
@@ -91,7 +89,7 @@ export function DevelopersDirectoryPage() {
             </Link>
           ))}
 
-          {!developers.length ? (
+          {!query.isLoading && !query.isError && !developers.length ? (
             <EmptyState
               title={t('developers.directory.empty.title')}
               description={t('developers.directory.empty.sub')}

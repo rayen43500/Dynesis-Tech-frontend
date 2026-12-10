@@ -103,14 +103,14 @@
 .wwu-service-card {
   padding: 28px 24px;
   border: 1px solid var(--tech-border);
-  border-radius: 8px;
+  border-radius: var(--dt-radius);
   background: #ffffff;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .wwu-service-card:hover {
   border-color: var(--tech-blue);
-  box-shadow: 0 8px 32px rgba(0, 128, 255, 0.08);
+  box-shadow: 0 8px 32px rgb(var(--dt-blue-rgb) / 0.08);
   transform: translateY(-2px);
 }
 
@@ -121,7 +121,7 @@
   width: 44px;
   height: 44px;
   margin-bottom: 16px;
-  border-radius: 8px;
+  border-radius: var(--dt-radius);
   background: var(--tech-blue-subtle);
   color: var(--tech-blue);
 }
@@ -178,7 +178,7 @@
   margin: 0 auto;
   padding: 48px;
   border: 1px solid #e8e8ec;
-  border-radius: 16px;
+  border-radius: var(--dt-radius);
   background: #ffffff;
   box-shadow: 0 8px 48px rgba(0, 0, 0, 0.06);
 }
@@ -240,7 +240,7 @@
 .wwu-quiz__option-card {
   padding: 20px;
   border: 1.5px solid var(--tech-border);
-  border-radius: 8px;
+  border-radius: var(--dt-radius);
   background: #ffffff;
   text-align: left;
   cursor: pointer;
@@ -314,7 +314,7 @@
   width: 100%;
   padding: 16px;
   border: 1.5px solid var(--tech-border);
-  border-radius: 6px;
+  border-radius: var(--dt-radius);
   background: #ffffff;
   font-family: var(--tech-font-sans);
   font-size: 14px;
@@ -386,7 +386,7 @@
 .wwu-quiz__btn-back {
   padding: 12px 24px;
   border: 1px solid var(--tech-border);
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   background: #ffffff;
   font-family: var(--tech-font-mono);
   font-size: 12.5px;
@@ -419,7 +419,7 @@
   gap: 8px;
   padding: 13px 28px;
   border: 1px solid var(--tech-blue);
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   background: var(--tech-blue);
   font-family: var(--tech-font-mono);
   font-size: 12.5px;
@@ -546,7 +546,7 @@
   gap: 8px;
   padding: 14px 32px;
   border: 1px solid var(--tech-blue);
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   background: var(--tech-blue);
   font-family: var(--tech-font-mono);
   font-size: 13px;

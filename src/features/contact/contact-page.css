@@ -183,7 +183,7 @@
   display: grid;
   grid-template-columns: 65% 35%;
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
-  border-radius: 4px;
+  border-radius: var(--dt-radius);
   overflow: hidden;
 }
 
@@ -305,7 +305,7 @@
   justify-content: center;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 128, 255, 0.4);
+  box-shadow: 0 4px 16px rgb(var(--dt-blue-rgb) / 0.4);
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
@@ -417,7 +417,7 @@
 
   .contact-panel {
     grid-template-columns: 1fr;
-    border-radius: 4px;
+    border-radius: var(--dt-radius);
   }
 
   .contact-form-col {

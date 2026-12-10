@@ -8,6 +8,7 @@ import { getRoleHomePath } from '../../shared/constants/roles';
 import { LanguageSwitcher } from '../../shared/ui/navigation/LanguageSwitcher';
 import { BRAND_LOGO } from '../../shared/brand/logo';
 import { SERVICE_ITEMS } from './landing/serviceItems';
+import { QUOTE_PATH } from '../../shared/constants/routes';
 import './site-nav.css';
 
 type AndelaNavbarProps = {
@@ -108,14 +109,18 @@ export function AndelaNavbar({ variant = 'default' }: AndelaNavbarProps) {
       <header className={navClass}>
         <nav className="andela-nav__bar" aria-label={t('nav.primaryAria')}>
           <Link to={logoTo} className="andela-nav__logo" aria-label={t('footer.brand.homeAria')}>
-            <img
-              src={BRAND_LOGO.src}
-              alt={BRAND_LOGO.alt}
-              className="andela-nav__logo-img"
-              width={BRAND_LOGO.width}
-              height={BRAND_LOGO.height}
-              decoding="async"
-            />
+            <picture>
+              {/* Below 1024px the logo drops its "SOFTWARE ENGINEERING" line, too small to read there. */}
+              <source media="(max-width: 1023.98px)" srcSet={BRAND_LOGO.srcCompact} type="image/webp" />
+              <img
+                src={BRAND_LOGO.src}
+                alt={BRAND_LOGO.alt}
+                className="andela-nav__logo-img"
+                width={BRAND_LOGO.width}
+                height={BRAND_LOGO.height}
+                decoding="async"
+              />
+            </picture>
           </Link>
 
           <ul className="andela-nav__center">
@@ -166,7 +171,7 @@ export function AndelaNavbar({ variant = 'default' }: AndelaNavbarProps) {
                     <div className="andela-nav__dropdown-promo">
                       <p className="andela-nav__dropdown-promo-title">{t('landing.nav.promoTitle')}</p>
                       <p className="andela-nav__dropdown-promo-text">{t('landing.nav.promoText')}</p>
-                      <Link to="/work-with-us" className="andela-nav__dropdown-promo-btn">
+                      <Link to={QUOTE_PATH} className="andela-nav__dropdown-promo-btn">
                         {t('landing.nav.cta')} <ArrowRight size={15} aria-hidden />
                       </Link>
                       <Link to="/services" className="andela-nav__dropdown-all">
@@ -199,7 +204,7 @@ export function AndelaNavbar({ variant = 'default' }: AndelaNavbarProps) {
             <Link to="/login" className="andela-nav__btn andela-nav__btn--login">
               {t('nav.login')}
             </Link>
-            <Link to="/work-with-us" className="andela-nav__btn andela-nav__btn--contact">
+            <Link to={QUOTE_PATH} className="andela-nav__btn andela-nav__btn--contact">
               {t('landing.nav.cta')}
             </Link>
             <button
@@ -246,7 +251,7 @@ export function AndelaNavbar({ variant = 'default' }: AndelaNavbarProps) {
               {t('nav.login')}
             </Link>
           </div>
-          <Link to="/work-with-us" className="andela-nav__btn andela-nav__btn--contact andela-nav__btn--block">
+          <Link to={QUOTE_PATH} className="andela-nav__btn andela-nav__btn--contact andela-nav__btn--block">
             {t('landing.nav.cta')}
           </Link>
         </div>

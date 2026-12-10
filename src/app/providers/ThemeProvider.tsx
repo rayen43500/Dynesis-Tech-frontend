@@ -11,6 +11,7 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'light';
   const stored = localStorage.getItem('theme');
   if (stored === 'light' || stored === 'dark') return stored;
   const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)')?.matches;

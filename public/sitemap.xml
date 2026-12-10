@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://dynesistech.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/services</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/services" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/services</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/services" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/portfolio</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/portfolio" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/portfolio</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/portfolio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/portfolio" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/work-with-us</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/work-with-us" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/work-with-us</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/work-with-us" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/work-with-us" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/developers</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/developers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/developers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/developers" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/developers</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/developers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/developers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/developers" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/blog</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/blog</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/contact</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/contact" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/contact</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/contact" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/privacy-policy</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/privacy-policy" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/privacy-policy</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/privacy-policy" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/blog/transformer-l-entreprise-sans-casser-l-existant</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog/transformer-l-entreprise-sans-casser-l-existant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog/transformer-l-entreprise-sans-casser-l-existant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog/transformer-l-entreprise-sans-casser-l-existant" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/blog/transformer-l-entreprise-sans-casser-l-existant</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog/transformer-l-entreprise-sans-casser-l-existant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog/transformer-l-entreprise-sans-casser-l-existant" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog/transformer-l-entreprise-sans-casser-l-existant" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/blog/apps-web-et-mobile-pretes-pour-la-production</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog/apps-web-et-mobile-pretes-pour-la-production" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog/apps-web-et-mobile-pretes-pour-la-production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog/apps-web-et-mobile-pretes-pour-la-production" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/blog/apps-web-et-mobile-pretes-pour-la-production</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog/apps-web-et-mobile-pretes-pour-la-production" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog/apps-web-et-mobile-pretes-pour-la-production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog/apps-web-et-mobile-pretes-pour-la-production" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/blog/design-produit-que-les-equipes-peuvent-livrer</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog/design-produit-que-les-equipes-peuvent-livrer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog/design-produit-que-les-equipes-peuvent-livrer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog/design-produit-que-les-equipes-peuvent-livrer" />
+  </url>
+  <url>
+    <loc>https://dynesistech.com/en/blog/design-produit-que-les-equipes-peuvent-livrer</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dynesistech.com/blog/design-produit-que-les-equipes-peuvent-livrer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dynesistech.com/en/blog/design-produit-que-les-equipes-peuvent-livrer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dynesistech.com/blog/design-produit-que-les-equipes-peuvent-livrer" />
+  </url>
+</urlset>

@@ -140,7 +140,7 @@
 .blog-article-cover {
   width: 100%;
   max-height: 480px;
-  border-radius: 6px;
+  border-radius: var(--dt-radius);
   overflow: hidden;
   margin-bottom: 44px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
